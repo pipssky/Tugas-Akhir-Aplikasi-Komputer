@@ -1,5 +1,4 @@
 # TUGAS-AKHIR-APLIKASI-KOMPUTER
-# TUGAS-AKHIR-APLIKASI-KOMPUTER
 
 **Nama Lengkap:** [Syilvina Tyas Najauna Nafisah]  
 **Kelas:** [Matematika B]  
