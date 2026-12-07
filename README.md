@@ -1,2 +1,1 @@
 # TUGAS-AKHIR-APLIKASI-KOMPUTER
-tentang kamu
