@@ -1,0 +1,338 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{222B}{$\\int$}
+\DeclareUnicodeCharacter{03BB}{$\\lambda$}
+\DeclareUnicodeCharacter{03BC}{$\\mu$}
+\DeclareUnicodeCharacter{223C}{$\\sim$}
+\DeclareUnicodeCharacter{2212}{$-$}
+\DeclareUnicodeCharacter{00D7}{$\\times$}
+\DeclareUnicodeCharacter{221E}{$\\infty$}
+\DeclareUnicodeCharacter{221A}{$\\sqrt{}$}
+\DeclareUnicodeCharacter{2264}{$\\leq$}
+\DeclareUnicodeCharacter{2265}{$\\geq$}
+\DeclareUnicodeCharacter{03C7}{$\\chi$}
+\DeclareUnicodeCharacter{03C0}{$\\pi$}
+\DeclareUnicodeCharacter{03B1}{$\\alpha$}
+\DeclareUnicodeCharacter{03C3}{$\\sigma$}
+\DeclareUnicodeCharacter{03B4}{$\\delta$}
+\DeclareUnicodeCharacter{03A3}{$\\Sigma$}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{221A}{$\\sqrt{}$}
+\DeclareUnicodeCharacter{00A9}{\\textcopyright{}}
+
+
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\geometry{margin=2.5cm}
+\title{EMT untuk Statistika}
+\author{Syilvina Tyas Najauna Nafisah\\NIM 25030630061}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+Pada notebook ini, kita mendemonstrasikan plot, uji, dan distribusi statistik utama di Euler. Mari kita mulai dengan beberapa statistika deskriptif. Ini bukan pengantar statistika, jadi Anda mungkin memerlukan sedikit latar belakang untuk memahami rinciannya. Misalkan terdapat pengukuran berikut. Kita ingin menghitung nilai rata-rata dan simpangan baku hasil pengukuran. 999.9 2.72641400622 Kita dapat memplot diagram kotak-garis (box-and-whiskers plot) untuk data tersebut. Pada kasus kita tidak ada pencilan. Kita menghitung peluang bahwa suatu nilai lebih besar dari 1005, dengan mengasumsikan nilai-nilai terukur berasal dari distribusi normal. Semua fungsi distribusi di Euler berakhiran ...dis dan menghitung distribusi peluang kumulatif (CPF). ∫ x 1 − 1 ( t−m 2 normaldis(x,m,d)  =          e2                                     ) d dt. −∞ d 2π Kita mencetak hasilnya dalam \% dengan ketelitian 2 digit menggunakan fungsi print. 3.07 \% Untuk contoh berikutnya, kita mengasumsikan jumlah pria berikut pada rentang ukuran tertentu.
+
+\newpage
+Berikut plot distribusinya. Kita dapat memasukkan data mentah tersebut ke dalam sebuah tabel. Tabel adalah salah satu cara menyimpan data statistik. Tabel kita harus memuat tiga kolom: awal rentang, akhir rentang, dan jumlah pria dalam rentang tersebut. Tabel dapat dicetak dengan judul kolom. Kita menggunakan vektor string untuk menetapkan judul kolom. BB            BA          Frek 155.5         159.5            22 159.5         163.5            71 163.5         167.5           136 167.5         171.5           169 171.5         175.5           139 175.5         179.5            71 179.5         183.5            32 183.5         187.5             8 Jika kita memerlukan nilai rata-rata dan statistik lain dari ukuran-ukuran tersebut, kita perlu menghitung titik tengah rentang. Kita dapat menggunakan dua kolom pertama tabel untuk ini. Simbol "|" digunakan untuk memisahkan kolom, fungsi "writetable" digunakan untuk menulis tabel, dengan opsi "labc" untuk menentukan judul kolom. 157.5 161.5 165.5 169.5 173.5 177.5 181.5 185.5
+
+\newpage
+Tetapi lebih mudah jika rentang dilipat dengan vektor [1/2,1/2]. [157.5, 161.5, 165.5, 169.5, 173.5, 177.5, 181.5, 185.5] Sekarang kita dapat menghitung rata-rata dan simpangan baku sampel dengan frekuensi yang diberikan. 169.901234568 5.98912964449 Mari kita tambahkan distribusi normal dari nilai-nilai tersebut ke plot batang di atas. Rumus distribusi normal dengan rata-rata m dan simpangan baku d adalah: −(x−m)2 2d2  . y =  e d 2π Karena nilainya berada di antara 0 dan 1, untuk memplotnya pada plot batang, nilai tersebut harus dikalikan dengan 4 kali jumlah seluruh data.
+
+\section{Tabel}
+
+Di direktori notebook ini Anda akan menemukan sebuah file berisi tabel. Data tersebut merupakan hasil sebuah survei. Berikut empat baris pertama file tersebut. Data berasal dari buku daring berbahasa Jerman "Einführung in die Statistik mit R" karya A. Handl. Could not open the file table.dat for reading! Try "trace errors" to inspect local variables after errors. printfile:
+
+\newpage
+open(filename,"r");
+
+\newpage
+Tabel ini berisi 7 kolom angka atau token (string). Kita ingin membaca tabel dari file. Pertama, kita menggunakan terjemahan kita sendiri untuk token-token tersebut. Untuk ini, kita mendefinisikan himpunan token. Fungsi strtokens() mengambil vektor string token dari sebuah string yang diberikan. Sekarang kita membaca tabel dengan terjemahan-terjemahan ini. Argumen tok2, tok4, dan seterusnya adalah terjemahan kolom-kolom tabel. Argumen-argumen ini tidak ada dalam daftar parameter readtable(), sehingga Anda perlu memberikannya dengan ":=". Could not open the file table.dat for reading! Try "trace errors" to inspect local variables after errors. readtable: if filename!=none then open(filename,"r"); endif; Untuk mencetak, kita perlu menentukan himpunan token yang sama. Kita hanya mencetak empat baris pertama. MT is not a variable! Error in: writetable(MT[1:10],labc=hd,wc=5,tok2:=mf,tok4:=yn,tok5:=ev,to ... \textasciicircum{} Tanda titik "." mewakili nilai yang tidak tersedia. Jika kita tidak ingin menentukan token untuk terjemahan di awal, kita hanya perlu menentukan kolom mana yang berisi token dan bukan angka. Could not open the file table.dat for reading! Try "trace errors" to inspect local variables after errors. readtable: if filename!=none then open(filename,"r"); endif; Fungsi readtable() sekarang mengembalikan sebuah himpunan token. Variable tok not found! Error in: tok ... \textasciicircum{}
+
+\newpage
+Tabel berisi entri dari file dengan token yang diterjemahkan menjadi angka. String khusus NA="." ditafsirkan sebagai "Not Available" (tidak tersedia), dan menjadi NAN (not a number) dalam tabel. Terjemahan ini dapat diubah dengan parameter NA dan NAval. MT is not a variable! Error in: MT[1] ... \textasciicircum{} Berikut isi tabel dengan angka yang belum diterjemahkan. Variable or function MT not found. Error in: writetable(MT,wc=5) ... \textasciicircum{} Untuk kemudahan, Anda dapat memasukkan keluaran readtable() ke dalam sebuah daftar (list). Could not open the file table.dat for reading! Try "trace errors" to inspect local variables after errors. readtable: if filename!=none then open(filename,"r"); endif; Dengan menggunakan kolom token yang sama dan token yang dibaca dari file, kita dapat mencetak tabel. Kita dapat menentukan ctok, tok, dan seterusnya, atau menggunakan daftar Table. Variable or function Table not found. Error in: writetable(Table,ctok=ctok,wc=5); ... \textasciicircum{} Fungsi tablecol() mengembalikan nilai-nilai kolom tabel, dengan melewati baris yang bernilai NAN ("." dalam file), beserta indeks kolom yang memuat nilai-nilai tersebut. Variable or function MT not found. Error in: \{c,i\}=tablecol(MT,[5,6]); ... \textasciicircum{} Kita dapat menggunakan ini untuk mengambil kolom dari tabel untuk tabel baru.
+
+\newpage
+Variable or function i not found. Error in: j=[1,5,6]; writetable(MT[i,j],labc=hd[j],ctok=[2],tok=tok) ... \textasciicircum{} Tentu saja, dalam hal ini kita perlu mengambil tabel itu sendiri dari daftar Table. Table is not a variable! Error in: MT=Table[1]; ... \textasciicircum{} Tentu saja, kita juga dapat menggunakannya untuk menentukan nilai rata-rata sebuah kolom atau nilai statistik lainnya. Variable or function MT not found. Error in: mean(tablecol(MT,6)) ... \textasciicircum{} Fungsi getstatistics() mengembalikan elemen-elemen dalam sebuah vektor, beserta banyaknya. Kita menerapkannya pada nilai "m" dan "f" di kolom kedua tabel kita. Variable or function MT not found. Error in: \{xu,count\}=getstatistics(tablecol(MT,2)); xu, count, ... \textasciicircum{} Kita dapat mencetak hasilnya dalam tabel baru. Variable count not found! Error in: writetable(count’,labr=tok[xu]) ... \textasciicircum{} Fungsi selecttable() mengembalikan tabel baru dengan nilai-nilai pada satu kolom yang dipilih dari sebuah vektor indeks. Pertama kita mencari indeks dua nilai kita dalam tabel token. Variable or function tok not found. Error in: v:=indexof(tok, ["g","vg"]) ... \textasciicircum{}
+
+\newpage
+Sekarang kita dapat memilih baris-baris tabel yang memiliki salah satu nilai dalam v pada kolom ke-5. Variable or function MT not found. Error in: MT1:=MT[selectrows(MT,5,v)]; i:=sortedrows(MT1,5); ... \textasciicircum{} Sekarang kita dapat mencetak tabel, dengan nilai-nilai yang diekstrak dan diurutkan pada kolom ke-5. Variable or function i not found. Error in: writetable(MT1[i],labc=hd,ctok=ctok,tok=tok,wc=7); ... \textasciicircum{} Untuk statistik berikutnya, kita ingin menghubungkan dua kolom tabel. Jadi kita mengambil kolom 2 dan 4 lalu mengurutkan tabel. Variable or function MT not found. Error in: i=sortedrows(MT,[2,4]);     writetable(tablecol(MT[i],[2,4])’,c ... \textasciicircum{} Dengan getstatistics(), kita juga dapat menghubungkan banyaknya pada dua kolom tabel satu sama lain. Variable or function MT not found. Error in: MT24=tablecol(MT,[2,4]); \{xu1,xu2,count\}=getstatistics(MT24[1] ... \textasciicircum{} Sebuah tabel dapat ditulis ke file. Variable or function count not found. Error in: filename="test.dat"; writetable(count,labr=tok[xu1],labc=tok[x ... \textasciicircum{} Kemudian kita dapat membaca tabel dari file tersebut.
+
+\newpage
+A          BIndex 3 out of bounds! Try "trace errors" to inspect local variables after errors. writetable: if separator==none then write(printstr(""+labc[j],wc\{j\})); Dan menghapus file tersebut.
+
+\section{Distribusi}
+
+Dengan plot2d, ada metode yang sangat mudah untuk memplot distribusi data eksperimen. Perhatikan perbedaan antara plot batang (sampel) dan kurva normal (distribusi sebenarnya). Masukkan kembali ketiga perintah tersebut untuk melihat hasil pengambilan sampel yang lain. Berikut perbandingan 10 simulasi dari 1000 nilai berdistribusi normal menggunakan apa yang disebut plot kotak (box plot). Plot ini menunjukkan median, kuartil 25\% dan 75\%, nilai minimum dan maksimum, serta pencilan.
+
+\newpage
+Untuk menghasilkan bilangan bulat acak, Euler memiliki intrandom. Mari kita simulasikan lemparan dadu dan plot distribusinya. Kita menggunakan fungsi getmultiplicities(v,x), yang menghitung seberapa sering elemen-elemen v muncul dalam x. Kemudian kita memplot hasilnya menggunakan columnsplot(). Sementara intrandom(n,m,k) mengembalikan bilangan bulat berdistribusi seragam dari 1 sampai k, dimungkinkan menggunakan distribusi bilangan bulat lain yang diberikan dengan randpint(). Pada contoh berikut, peluang untuk 1,2,3 berturut-turut adalah 0,4; 0,1; 0,5. [378, 102, 520] Euler dapat menghasilkan nilai acak dari lebih banyak distribusi. Lihatlah referensinya. Misalnya, kita coba distribusi eksponensial. Peubah acak kontinu X dikatakan berdistribusi eksponensial jika PDF-nya diberikan oleh fX (x) = λe−λx,    x > 0,    λ > 0,
+
+\newpage
+dengan parameter λ = µ,    µ is the mean, and denoted by X ∼ Exponential(λ). Untuk banyak distribusi, Euler dapat menghitung fungsi distribusi dan inversnya. Berikut salah satu cara untuk memplot sebuah kuantil.
+
+\newpage
+∫x 1                               — 1 ( t−m 2 normaldis(x,m,d) =           e2                                              ) d       dt. −∞ d   2π Peluang berada di daerah hijau adalah sebagai berikut. 0.248662156979 Ini dapat dihitung secara numerik dengan integral berikut. ∫5            — 1 ( x−1 2     1  √ e            )                                   dx. 2 1.5 2   1.5 2π 0.248662156979 Mari kita bandingkan distribusi binomial dengan distribusi normal yang memiliki rata-rata dan simpangan baku sama. Fungsi invbindis() menyelesaikan interpolasi linear di antara nilai-nilai bilangan bulat. 525.516721219 526.007419394 Fungsi qdis() adalah kepadatan distribusi khi-kuadrat. Seperti biasa, Euler memetakan vektor ke fungsi ini. Dengan demikian kita dapat dengan mudah memperoleh plot semua distribusi khi-kuadrat dengan derajat 5 sampai 30 dengan cara berikut.
+
+\newpage
+Euler memiliki fungsi yang akurat untuk mengevaluasi distribusi. Mari kita periksa chidis() dengan sebuah integral. Penamaannya berusaha konsisten. Misalnya, - distribusi khi-kuadrat adalah chidis(), - fungsi inversnya adalah invchidis(), - kepadatannya adalah qchidis(). Komplemen distribusi (ekor atas) adalah chicdis(). 0.527633447259 0.527633447259
+
+\section{Distribusi Diskret}
+
+Untuk mendefinisikan distribusi diskret Anda sendiri, Anda dapat menggunakan metode berikut. Pertama kita tetapkan fungsi distribusinya. [0, 0.165, 0.335, 0.5, 0.666667, 0.833333, 1] Artinya, dengan peluang wd[i+1]-wd[i] kita menghasilkan nilai acak i. Ini hampir merupakan distribusi seragam. Mari kita definisikan pembangkit bilangan acak untuk ini. Fungsi find(v,x) mencari nilai x dalam vektor v. Fungsi ini juga bekerja untuk vektor x. Kesalahannya begitu halus sehingga baru terlihat dengan iterasi yang sangat banyak.
+
+\newpage
+Berikut fungsi sederhana untuk memeriksa keseragaman distribusi nilai 1...K dalam v. Kita menerima hasilnya jika untuk semua frekuensi     fi − K < √n. K=max(v); n=cols(v); fr=getfrequencies(v,1:K); return max(fr/n-1/K)<delta/sqrt(n); endfunction Memang, fungsi tersebut menolak distribusi seragam. Dan fungsi tersebut menerima pembangkit acak bawaan. Kita dapat menghitung distribusi binomial. Pertama ada binomialsum(), yang mengembalikan peluang i atau kurang keberhasilan dari n percobaan. 0.751401349654 Fungsi Beta invers digunakan untuk menghitung selang kepercayaan Clopper-Pearson untuk parameter p. Tingkat bawaannya adalah alpha. Artinya, jika p berada di luar selang tersebut, hasil pengamatan 410 dari 1000 jarang terjadi. [0.37932, 0.441212]
+
+\newpage
+Perintah-perintah berikut adalah cara langsung untuk memperoleh hasil di atas. Tetapi untuk n besar, penjumlahan langsung tidak akurat dan lambat. 0.751401349655 Ngomong-ngomong, invbinsum() menghitung invers dari binomialsum(). 409.932733047 Dalam permainan Bridge, kita mengasumsikan 5 kartu tersisa (dari 52) pada dua tangan (26 kartu). Mari kita hitung peluang distribusi yang lebih buruk dari 3:2 (misalnya 0:5, 1:4, 4:1 atau 5:0). 0.321739130435 Ada juga simulasi distribusi multinomial. 381               100                519 376                91                533 417                80                503 440                94                466 406               112                482 408                94                498 395               107                498 399                96                505 428                87                485 400                99                501
+
+\section{Memplot Data}
+
+Untuk memplot data, kita coba hasil pemilu Jerman sejak 1990, diukur dalam jumlah kursi. Untuk partai-partai, kita menggunakan string nama.
+
+\newpage
+Mari kita cetak persentasenya dengan rapi. Pertama kita ekstrak kolom-kolom yang diperlukan. Kolom 3 sampai 7 adalah kursi tiap partai, dan kolom 2 adalah jumlah total kursi. Kolom (pertama) adalah tahun pemilu. Kemudian kita cetak statistiknya dalam bentuk tabel. Kita menggunakan nama sebagai judul kolom, dan tahun sebagai judul baris. Lebar bawaan kolom adalah wc=10, tetapi kita lebih suka keluaran yang lebih rapat. Kolom akan diperlebar untuk label kolom, jika diperlukan. CDU/CSU     SPD     FDP      Gr      Li 1990        48      36      12       1       3 1994        44      38       7       7       4 1998        37      45       6       7       5 2002        41      42       8       9       0 2005        37      36      10       8       9 2009        38      23      15      11      12 2013        49      31       0      10      10 Perkalian matriks berikut mengekstrak jumlah persentase dua partai besar, yang menunjukkan bahwa partai-partai kecil telah memperoleh pijakan di parlemen hingga 2009. [84.29, 81.25, 81.1659, 82.7529, 72.9642, 61.8971, 79.8732] Ada juga plot statistik sederhana. Kita menggunakannya untuk menampilkan garis dan titik secara bersamaan. Alternatifnya adalah memanggil plot2d dua kali dengan >add.
+
+\newpage
+Tentukan beberapa warna untuk setiap partai. Sekarang kita dapat memplot hasil pemilu 2009 dan perubahannya dalam satu plot menggunakan figure. Kita dapat menambahkan vektor kolom pada setiap plot. Plot data menggabungkan baris-baris data statistik dalam satu plot. Plot kolom 3D menampilkan baris-baris data statistik dalam bentuk kolom. Kita menyediakan label untuk baris dan kolom. angle adalah sudut pandang.
+
+\newpage
+Representasi lain adalah plot mosaik. Perhatikan bahwa kolom-kolom plot di sini mewakili kolom-kolom matriks. Karena panjangnya label CDU/CSU, kita menggunakan jendela yang lebih kecil dari biasanya. Kita juga dapat membuat diagram lingkaran. Karena hitam dan kuning membentuk koalisi, kita mengurutkan ulang elemen-elemennya.
+
+\newpage
+Berikut jenis plot lainnya. Beberapa plot di plot2d cocok untuk statistika. Berikut plot impuls dari data acak yang berdistribusi seragam pada [0,1].
+
+\newpage
+Tetapi untuk data berdistribusi eksponensial, kita mungkin memerlukan plot logaritmik. Fungsi columnsplot() lebih mudah digunakan, karena hanya memerlukan vektor nilai. Selain itu, labelnya dapat diatur sesuka kita, seperti yang telah kita tunjukkan dalam tutorial ini. Berikut aplikasi lain, di mana kita menghitung karakter dalam sebuah kalimat dan memplot statistiknya. Sumbu juga dapat diatur secara manual.
+
+\newpage
+Berikut cara memplot frekuensi bilangan dalam sebuah vektor. Kita membuat vektor bilangan bulat acak dari 1 sampai 6. [8, 5, 8, 8, 6, 8, 8, 3, 5, 5] Kemudian ekstrak bilangan unik dalam v. [3, 5, 6, 8] Dan plot frekuensinya dalam plot kolom. Kita ingin mendemonstrasikan fungsi untuk distribusi empiris dari nilai-nilai. Fungsi empdist(x,vs) memerlukan larik nilai yang terurut. Jadi kita harus mengurutkan x sebelum dapat menggunakannya.
+
+\newpage
+Kemudian kita plot distribusi empiris dan beberapa batang kepadatan dalam satu plot. Sebagai ganti plot batang untuk distribusi, kali ini kita menggunakan plot gigi gergaji. Diagram pencar (scatter plot) mudah dibuat di Euler dengan plot titik biasa. Grafik berikut menunjukkan bahwa X dan X+Y jelas berkorelasi positif. Sering kali, kita ingin membandingkan dua sampel dari distribusi yang berbeda. Ini dapat dilakukan dengan plot kuantil-kuantil. Sebagai percobaan, kita coba distribusi student-t dan distribusi eksponensial.
+
+\newpage
+Plot tersebut jelas menunjukkan bahwa nilai-nilai berdistribusi normal cenderung lebih kecil pada ujung-ujung ekstrem. Jika kita memiliki dua distribusi dengan ukuran berbeda, kita dapat memperbesar yang lebih kecil atau memperkecil yang lebih besar. Fungsi berikut cocok untuk keduanya. Fungsi ini mengambil nilai median dengan persentase antara 0 dan 1. Mari kita bandingkan dua distribusi yang sama. Regresi dan Korelasi Regresi linear dapat dilakukan dengan fungsi polyfit() atau berbagai fungsi fit. Sebagai permulaan, kita mencari garis regresi untuk data univariat dengan polyfit(x,y,1). x            y 1            2
+
+\newpage
+2    3
+
+\newpage
+3            1 4            5 5            6 6            3 7            7 8            8 9            9 10            8 Kita ingin membandingkan fit tanpa bobot dan dengan bobot. Pertama koefisien fit linear. [0.733333, 0.812121] Sekarang koefisien dengan bobot yang menekankan nilai-nilai terakhir. [4.71566, 0.38319] Kita memasukkan semuanya ke dalam satu plot untuk titik dan garis regresi, serta untuk bobot yang digunakan. Untuk contoh lain, kita membaca dari sebuah file survei mahasiswa, umur mereka, umur orang tua mereka, dan jumlah saudara kandung. Tabel ini memuat "m" dan "f" pada kolom kedua. Kita menggunakan variabel tok2 untuk menetapkan terjemahan yang tepat, alih-alih membiarkan readtable() mengumpulkan terjemahannya.
+
+\newpage
+Could not open the file table1.dat for reading! Try "trace errors" to inspect local variables after errors. readtable: if filename!=none then open(filename,"r"); endif; Bagaimana umur-umur tersebut saling bergantung? Kesan pertama diperoleh dari diagram pencar berpasangan. Variable or function MS not found. Error in: scatterplots(tablecol(MS,3:5),hd[3:5]): ... \textasciicircum{} Jelas bahwa umur ayah dan ibu saling bergantung. Mari kita tentukan dan plot garis regresinya. MS is not a variable! Error in: cs:=MS[,4:5]’; ps:=polyfit(cs[1],cs[2],1) ... \textasciicircum{} Ini jelas model yang salah. Garis regresinya adalah s=17+0,74t, di mana t adalah umur ibu dan s umur ayah. Selisih umur mungkin sedikit bergantung pada umur, tetapi tidak sebesar itu. Sebaliknya, kita menduga fungsi seperti s=a+t. Maka a adalah rata-rata dari s-t, yaitu selisih umur rata-rata antara ayah dan ibu. cs is not a variable! Error in: da:=mean(cs[2]-cs[1]) ... \textasciicircum{} Mari kita plot ini dalam satu diagram pencar. cs is not a variable! Error in: plot2d(cs[1],cs[2],>points); plot2d("evalpoly(x,ps)",color=re ... \textasciicircum{} Berikut plot kotak dari kedua umur tersebut. Ini hanya menunjukkan bahwa umurnya berbeda.
+
+\newpage
+Variable or function cs not found. Error in: boxplot(cs, ["mothers","fathers"]): ... \textasciicircum{} Menarik bahwa selisih median tidak sebesar selisih rata-rata. cs is not a variable! Error in: median(cs[2])-median(cs[1]) ... \textasciicircum{} Koefisien korelasi menunjukkan adanya korelasi positif. cs is not a variable! Error in: correl(cs[1],cs[2]) ... \textasciicircum{} Korelasi peringkat merupakan ukuran kesamaan urutan pada kedua vektor. Korelasinya juga cukup positif. cs is not a variable! Error in: rankcorrel(cs[1],cs[2]) ... \textasciicircum{} Membuat Fungsi Baru Tentu saja, bahasa EMT dapat digunakan untuk memprogram fungsi baru. Misalnya, kita mendefinisikan fungsi kemiringan (skewness). sk(x) =                         √ Σ n i(xi − m)3 Σ ( (xi − m)2)3/2 di mana m adalah rata-rata x. m=mean(x); return sqrt(cols(x))*sum((x-m)\textasciicircum{}3)/(sum((x-m)\textasciicircum{}2))\textasciicircum{}(3/2); endfunction Seperti yang Anda lihat, kita dapat dengan mudah menggunakan bahasa matriks untuk mendapatkan implementasi yang sangat singkat dan efisien. Mari kita coba fungsi ini.
+
+\newpage
+-0.198710316203
+
+\newpage
+Berikut fungsi lain, yang disebut koefisien kemiringan Pearson. -0.0801873249135 Simulasi Monte Carlo Euler dapat digunakan untuk mensimulasikan kejadian acak. Kita telah melihat contoh sederhana di atas. Berikut contoh lain, yang mensimulasikan 1000 kali 3 lemparan dadu, dan menanyakan distribusi jumlahnya. [5, 17, 35, 44, 75, 97, 114, 116, 143, 116, 104, 53, 40, 22, 13, 6] Sekarang kita dapat memplot ini. Menentukan distribusi yang diharapkan tidaklah mudah. Kita menggunakan rekursi lanjutan untuk ini. Fungsi berikut menghitung banyaknya cara bilangan k dapat dinyatakan sebagai jumlah n bilangan dalam rentang 1 sampai m. Fungsi ini bekerja secara rekursif dengan cara yang jelas. if n==1 then return k>=1 \&\& k<=m else sum=0; loop 1 to m; sum=sum+countways(k-\#,n-1,m); end; return sum; end; endfunction Berikut hasil untuk tiga lemparan dadu.
+
+\newpage
+\begin{quote}\ttfamily\small
+>countways(5:25,5,5)
+\end{quote}
+
+[1, 5, 15, 35, 70,              121, 185, 255, 320, 365, 381, 365,                      320, 255, 185, 121, 70,             35, 15, 5, 1]
+
+\begin{quote}\ttfamily\small
+>cw=countways(3:18,3,6)
+\end{quote}
+
+[1, 3, 6, 10, 15,              21, 25, 27, 27, 25, 21, 15, 10, 6,                         3, 1] Kita tambahkan nilai-nilai harapan ke plot. Untuk simulasi lain, simpangan baku dari rata-rata n peubah acak berdistribusi normal 0-1 adalah 1/sqrt(n). 0.316227766017 Mari kita periksa ini dengan simulasi. Kita menghasilkan 10000 kali 10 vektor acak. 0.319493614817
+
+\newpage
+Median dari 10 bilangan acak berdistribusi normal 0-1 memiliki simpangan yang lebih besar. 0.374460271535 Karena kita dapat dengan mudah membangkitkan jalan acak (random walk), kita dapat mensimulasikan proses Wiener. Kita mengambil 1000 langkah dari 1000 proses. Kemudian kita plot simpangan baku dan rata- rata langkah ke-n dari proses-proses tersebut bersama nilai harapannya dengan warna merah. Uji Uji merupakan alat penting dalam statistika. Di Euler, banyak uji telah diimplementasikan. Semua uji ini mengembalikan galat (peluang kesalahan) yang kita terima jika kita menolak hipotesis nol. Sebagai contoh, kita menguji lemparan dadu terhadap distribusi seragam. Pada 600 lemparan, kita memperoleh nilai-nilai berikut, yang kita masukkan ke uji khi-kuadrat.
+
+\newpage
+0.498830517952 Uji khi-kuadrat juga memiliki mode yang menggunakan simulasi Monte Carlo untuk menguji statistiknya. Hasilnya seharusnya hampir sama. Parameter >p menafsirkan vektor-y sebagai vektor peluang. 0.526 Galat ini jauh terlalu besar. Jadi kita tidak dapat menolak distribusi seragam. Ini tidak membuktikan bahwa dadu kita adil. Tetapi kita tidak dapat menolak hipotesis kita. Selanjutnya kita membangkitkan 1000 lemparan dadu menggunakan pembangkit bilangan acak, dan melakukan uji yang sama. 0.528028118442 Mari kita uji nilai rata-rata 100 dengan uji-t. 0.0218365848476 Fungsi ttest() memerlukan nilai rata-rata, simpangan baku, banyaknya data, dan nilai rata-rata yang diuji. Sekarang mari kita periksa dua pengukuran untuk rata-rata yang sama. Kita menolak hipotesis bahwa keduanya memiliki rata-rata yang sama jika hasilnya <0,05. 0.38722000942 Jika kita menambahkan bias pada salah satu distribusi, kita mendapatkan lebih banyak penolakan. Ulangi simulasi ini beberapa kali untuk melihat efeknya. 5.60009101758e-07 Pada contoh berikutnya, kita membangkitkan 20 lemparan dadu acak sebanyak 100 kali dan menghitung banyaknya angka satu di dalamnya. Rata-ratanya seharusnya 20/6=3,3 angka satu. 3.28 Sekarang kita bandingkan banyaknya angka satu dengan distribusi binomial. Pertama kita plot distribusi angka satu.
+
+\newpage
+Kemudian kita hitung nilai-nilai harapan. Kita harus menggabungkan beberapa angka untuk mendapatkan kategori yang cukup besar. Uji khi-kuadrat menolak hipotesis bahwa distribusi kita adalah distribusi binomial, jika hasilnya <0,05. 0.53921579764 Contoh berikut memuat hasil dua kelompok orang (misalnya laki-laki dan perempuan) yang memilih satu dari enam partai. 1       2       3        4       5       6 m      23      37      43       52      64      74 f      27      39      41       49      63      76 Kita ingin menguji kebebasan (independensi) pilihan terhadap jenis kelamin. Uji tabel khi\textasciicircum{}2 melakukan hal ini. Hasilnya jauh terlalu besar untuk menolak independensi. Jadi dari data ini kita tidak dapat mengatakan apakah pilihan bergantung pada jenis kelamin.
+
+\newpage
+0.990701632326 Berikut tabel harapan, jika kita mengasumsikan frekuensi pemilihan yang teramati. 1        2       3       4       5       6 m 24.9     37.9    41.9    50.3    63.3    74.7 f 25.1     38.1    42.1    50.7    63.7    75.3 Kita dapat menghitung koefisien kontingensi terkoreksi. Karena sangat dekat dengan 0, kita simpulkan bahwa pilihan tidak bergantung pada jenis kelamin. 0.0427225484717 Beberapa Uji Lainnya Selanjutnya kita menggunakan analisis variansi (uji-F) untuk menguji tiga sampel data berdistribusi normal terhadap nilai rata-rata yang sama. Metode ini disebut ANOVA (analysis of variance). Di Euler, digunakan fungsi varanalysis(). 106.545454545 119.111111111 116.3 0.0138048221371 Ini berarti kita menolak hipotesis rata-rata yang sama. Kita melakukannya dengan peluang kesalahan 1,3\%. Ada juga uji median, yang menolak sampel data dengan distribusi rata-rata berbeda dengan menguji median dari gabungan sampel. 0.0241724220052
+
+\newpage
+Uji kesamaan lainnya adalah uji peringkat. Uji ini jauh lebih tajam daripada uji median. 0.00199969612469 Pada contoh berikut, kedua distribusi memiliki rata-rata yang sama. 0.129608141484 Sekarang mari kita simulasikan dua perlakuan a dan b yang diberikan kepada orang-orang yang berbeda. Uji tanda (signum) menentukan apakah a lebih baik daripada b. 0.0546875 Ini terlalu besar kesalahannya. Kita tidak dapat menolak bahwa a sama baiknya dengan b. Uji Wilcoxon lebih tajam daripada uji ini, tetapi bergantung pada nilai kuantitatif dari selisih-selisihnya. 0.0296680599405 Mari kita coba dua uji lagi menggunakan deret yang dibangkitkan. 0.0068706451766 0.275145971064 Bilangan Acak Berikut adalah uji untuk pembangkit bilangan acak. Euler menggunakan pembangkit yang sangat baik, jadi kita tidak perlu mengharapkan masalah. Pertama kita bangkitkan sepuluh juta bilangan acak dalam [0,1]. Selanjutnya kita hitung jarak antara dua bilangan yang kurang dari 0,05.
+
+\newpage
+Terakhir, kita plot berapa kali setiap jarak muncul, dan bandingkan dengan nilai harapan. Bersihkan data. Pengantar untuk Pengguna R Project Jelas, EMT tidak bersaing dengan R sebagai paket statistika. Namun, ada banyak prosedur dan fungsi statistik yang tersedia di EMT juga. Jadi EMT dapat memenuhi kebutuhan dasar. Bagaimanapun, EMT dilengkapi paket-paket numerik dan sistem aljabar komputer. Notebook ini untuk Anda jika Anda sudah familier dengan R, tetapi perlu mengetahui perbedaan sintaks EMT dan R. Kami mencoba memberikan gambaran tentang hal-hal yang jelas maupun yang kurang jelas yang perlu Anda ketahui. Selain itu, kita melihat cara-cara untuk bertukar data antara kedua sistem. Perhatikan bahwa ini masih dalam proses pengerjaan. Sintaks Dasar Hal pertama yang Anda pelajari di R adalah membuat vektor. Di EMT, perbedaan utamanya adalah operator : dapat menerima ukuran langkah. Selain itu, operator ini memiliki daya ikat yang rendah. [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9] Fungsi c() tidak ada. Vektor dapat digunakan untuk menggabungkan beberapa hal. Contoh berikut, seperti banyak contoh lain, berasal dari "Introduction to R" yang disertakan bersama R project. Jika Anda membaca PDF tersebut, Anda akan mendapati bahwa saya mengikuti alurnya dalam tutorial ini.
+
+\newpage
+[10.4, 5.6, 3.1, 6.4, 21.7, 0, 10.4, 5.6, 3.1, 6.4, 21.7] Operator titik dua dengan ukuran langkah di EMT digantikan oleh fungsi seq() di R. Kita dapat menulis fungsi ini di EMT. [0, -0.1, -0.2, -0.3, -0.4, -0.5, -0.6, -0.7, -0.8, -0.9, -1] Fungsi rep() dari R tidak ada di EMT. Untuk masukan vektor, fungsi ini dapat ditulis sebagai berikut. [10.4, 5.6, 3.1, 6.4, 21.7, 10.4, 5.6, 3.1, 6.4, 21.7] Perhatikan bahwa "=" atau ":=" digunakan untuk penugasan. Operator "->" digunakan untuk satuan di EMT. 77.6713990297 miles Operator "<-" untuk penugasan memang menyesatkan, dan bukan gagasan yang baik dari R. Berikut ini akan membandingkan a dan -4 di EMT. Di R, "a<-4<3" berfungsi, tetapi "a<-4<-3" tidak. Saya juga pernah mengalami ambiguitas serupa di EMT, tetapi berusaha menghilangkannya sedikit demi sedikit. EMT dan R memiliki vektor bertipe boolean. Tetapi di EMT, bilangan 0 dan 1 digunakan untuk mewakili salah dan benar. Di R, nilai true dan false meskipun demikian dapat digunakan dalam aritmetika biasa, sama seperti di EMT. [0, 0, 1, 0, 0] [0, 0, 3.1, 0, 0] EMT melempar galat atau menghasilkan NAN bergantung pada flag "errors". NAN
+
+\newpage
+String sama saja di R dan EMT. Keduanya menggunakan locale saat ini, bukan Unicode. Di R ada paket untuk Unicode. Di EMT, sebuah string dapat berupa string Unicode. String unicode dapat diterjemahkan ke pengodean lokal dan sebaliknya. Selain itu, u"..." dapat memuat entitas HTML. © René Grothmann Berikut ini mungkin atau mungkin tidak tampil dengan benar di sistem Anda sebagai huruf A dengan titik dan garis di atasnya. Ini bergantung pada font yang Anda gunakan. Penggabungan string dilakukan dengan "+" atau "|". Penggabungan dapat menyertakan angka, yang akan dicetak dalam format saat ini. pi = 3.14159265359 Pengindeksan Sebagian besar waktu, ini akan bekerja seperti di R. Tetapi EMT akan menafsirkan indeks negatif dari belakang vektor, sedangkan R menafsirkan x[n] sebagai x tanpa elemen ke-n. [10.4, 5.6, 3.1, 6.4, 21.7] [10.4, 5.6, 3.1] 6.4 Perilaku R dapat dicapai di EMT dengan drop(). [10.4, 3.1, 6.4, 21.7] Vektor logika tidak diperlakukan secara berbeda sebagai indeks di EMT, berbeda dengan R. Di EMT Anda perlu mengekstrak elemen-elemen bukan nol terlebih dahulu. [10.4,     5.6, 3.1, 6.4, 21.7] [1, 1,      0, 1, 1] [10.4,     5.6, 6.4, 21.7] Sama seperti di R, vektor indeks dapat memuat pengulangan.
+
+\newpage
+[10.4, 5.6, 5.6, 10.4] Tetapi nama untuk indeks tidak dimungkinkan di EMT. Untuk paket statistika, hal ini sering kali diperlukan untuk memudahkan akses ke elemen vektor. Untuk meniru perilaku ini, kita dapat mendefinisikan fungsi seperti berikut. Trying to overwrite protected function sel! Error in: function sel (v,i,s) := v[indexof(s,i)]; ... ... \textasciicircum{} [10.4, 3.1] Tipe Data EMT memiliki tipe data yang lebih tetap daripada R. Jelas, di R ada vektor yang dapat bertambah. Anda dapat menetapkan vektor numerik kosong v dan memberikan nilai pada elemen v[17]. Ini tidak dimungkinkan di EMT. Berikut ini agak tidak efisien. EMT sekarang akan membangun vektor dengan v dan i ditambahkan pada stack dan menyalin vektor tersebut kembali ke variabel global v. Cara yang lebih efisien adalah mendefinisikan vektor terlebih dahulu. Untuk mengubah tipe data di EMT, Anda dapat menggunakan fungsi seperti complex(). [ 1+0i , 2+0i , 3+0i , 4+0i ] Konversi ke string hanya dimungkinkan untuk tipe data elementer. Format saat ini digunakan untuk penggabungan string sederhana. Tetapi ada fungsi seperti print() atau frac(). Untuk vektor, Anda dapat dengan mudah menulis fungsi Anda sendiri. s="["; loop 1 to length(v); s=s+print(v[\#],2,0); if \#<length(v) then s=s+","; endif; end; return s+"]"; endfunction
+
+\newpage
+[0.00,0.10,0.20,0.30,0.40,0.50,0.60,0.70,0.80,0.90,1.00] Untuk komunikasi dengan Maxima, ada fungsi convertmxm(), yang juga dapat digunakan untuk memformat vektor untuk keluaran. [1,2,3,4,5,6,7,8,9,10] Untuk Latex, perintah tex dapat digunakan untuk memperoleh perintah Latex. \textbackslash\{\}left[ 1 , 2 , 3 \textbackslash\{\}right]
+
+\section{Faktor dan Tabel}
+
+Dalam pengantar R terdapat contoh dengan apa yang disebut faktor. Berikut adalah daftar wilayah dari 30 negara bagian. Misalkan kita memiliki pendapatan yang bersesuaian di setiap negara bagian. Sekarang, kita ingin menghitung rata-rata pendapatan di wilayah-wilayah tersebut. Sebagai program statistik, R memiliki factor() dan tappy() untuk ini. EMT dapat melakukannya dengan mencari indeks wilayah dalam daftar unik wilayah. [6, 5, 4, 2, 2, 3, 8, 8, 4, 7, 2, 7, 4, 4, 5, 6, 5, 3, 8, 7, 4, 2, 2, 8, 5, 1, 2, 7, 7, 1] Pada titik itu, kita dapat menulis fungsi loop sendiri untuk melakukan sesuatu hanya untuk satu faktor. Atau kita dapat meniru fungsi tapply() dengan cara berikut. u=sort(unique(cat)); f=indexof(u,cat); return f\$(x[nonzeros(f==indexof(u,i))]); endfunction
+
+\newpage
+Ini agak tidak efisien, karena menghitung wilayah-wilayah unik untuk setiap i, tetapi berfungsi. [44.5, 57.3333333333, 55.5, 53.6, 55, 60.5, 56, 52.25] Perhatikan bahwa ini berfungsi untuk setiap vektor wilayah. [44.5, 57.3333333333] Sekarang, paket statistik EMT mendefinisikan tabel seperti di R. Fungsi readtable() dan writetable() dapat digunakan untuk masukan dan keluaran. Jadi kita dapat mencetak rata-rata pendapatan negara bagian di wilayah-wilayah tersebut dengan cara yang ramah. act    nsw         nt       qld        sa      tas       vic       wa 44.5 57.33       55.5      53.6        55     60.5        56    52.25 Kita juga dapat mencoba meniru perilaku R sepenuhnya. Faktor-faktor seharusnya disimpan dalam sebuah koleksi bersama tipe dan kategorinya (negara bagian dan wilayah dalam contoh kita). Untuk EMT, kita menambahkan indeks yang telah dihitung sebelumnya. \#\# Factor data \#\# Returns a collection with data t, unique data, indices. \#\# See: tapply u=sort(unique(t)); return \{\{t,u,indexofsorted(u,t)\}\}; endfunction Sekarang elemen ketiga dari koleksi akan memuat indeks-indeks tersebut. [6, 5, 4, 2, 2, 3, 8, 8, 4, 7, 2, 7, 4, 4, 5, 6, 5, 3, 8, 7, 4, 2, 2, 8, 5, 1, 2, 7, 7, 1] Sekarang kita dapat meniru tapply() dengan cara berikut. Fungsi ini akan mengembalikan tabel sebagai koleksi data tabel dan judul kolom.
+
+\newpage
+\#\# Makes a table of data and factors \#\# tf : output of makef() \#\# See: makef uf=tf[2]; f=tf[3]; x=zeros(length(uf)); for i=1 to length(uf); ind=nonzeros(f==i); if length(ind)==0 then x[i]=NAN; else x[i]=f\$(t[ind]); endif; end; return \{\{x,uf\}\}; endfunction Kita tidak menambahkan banyak pemeriksaan tipe di sini. Satu-satunya tindakan pencegahan menyangkut kategori (faktor) yang tidak memiliki data. Tetapi seseorang sebaiknya memeriksa panjang t yang benar dan kebenaran koleksi tf. Tabel ini dapat dicetak sebagai tabel dengan writetable(). act    nsw         nt      qld        sa      tas      vic     wa 44.5 57.33        55.5     53.6        55     60.5       56 52.25
+
+\section{Larik (Array)}
+
+EMT hanya memiliki dua dimensi untuk larik. Tipe datanya disebut matriks. Namun, akan mudah menulis fungsi untuk dimensi yang lebih tinggi atau pustaka C untuk itu. R memiliki lebih dari dua dimensi. Di R, larik adalah vektor dengan bidang dimensi. Di EMT, vektor adalah matriks dengan satu baris. Vektor dapat diubah menjadi matriks dengan redim(). 1            2            3              4          5 6            7            8              9         10 11           12           13             14         15 16           17           18             19         20 Pengambilan baris dan kolom, atau submatriks, sangat mirip dengan di R.
+
+\begin{quote}\ttfamily\small
+>X[,2:3]
+\end{quote}
+
+2            3 7            8 12           13 17           18 Namun, di R dimungkinkan untuk menetapkan sebuah daftar indeks tertentu dari vektor ke suatu nilai. Hal yang sama dimungkinkan di EMT hanya dengan loop. loop 1 to max(length(i),length(j),length(v)) M[i\{\#\},j\{\#\}] = v\{\#\}; end; endfunction
+
+\newpage
+Kita mendemonstrasikan ini untuk menunjukkan bahwa matriks dilewatkan secara referensi di EMT. Jika Anda tidak ingin mengubah matriks asli M, Anda perlu menyalinnya di dalam fungsi. 1             2            0            4            5 6             0            8            9           10 0            12           13           14           15 16            17           18           19           20 Perkalian luar (outer product) di EMT hanya dapat dilakukan antarvektor. Ini otomatis karena bahasa matriks. Satu vektor harus berupa vektor kolom dan yang lain vektor baris. 1            2            3            4            5 2            4            6            8           10 3            6            9           12           15 4            8           12           16           20 5           10           15           20           25 Dalam PDF pengantar untuk R terdapat contoh yang menghitung distribusi ab-cd untuk a,b,c,d yang dipilih secara acak dari 0 sampai n. Solusinya di R adalah membentuk matriks 4 dimensi dan menjalankan table() di atasnya. Tentu saja, ini dapat dicapai dengan loop. Tetapi loop tidak efektif di EMT maupun R. Di EMT, kita dapat menulis loop dalam C dan itu akan menjadi solusi tercepat. Tetapi kita ingin meniru perilaku R. Untuk itu, kita perlu meratakan perkalian ab dan membuat matriks ab- cd. Selain multiplisitas yang tepat, EMT dapat menghitung frekuensi dalam vektor. [0, 23, 132, 316, 602, 801, 333, 141, 53, 0]
+
+\newpage
+Cara paling mudah untuk memplot ini sebagai distribusi adalah sebagai berikut. Tetapi juga dimungkinkan menghitung terlebih dahulu banyaknya pada interval yang dipilih. Tentu saja, berikut ini menggunakan getfrequencies() secara internal. Karena fungsi histo() mengembalikan frekuensi, kita perlu menskalakannya sehingga integral di bawah grafik batang sama dengan 1.
+
+\section{Daftar (List)}
+
+EMT memiliki dua jenis daftar. Yang satu adalah daftar global yang dapat diubah (mutable), dan yang lain adalah tipe daftar yang tidak dapat diubah (immutable). Kita tidak mempedulikan daftar global di sini. Tipe daftar yang tidak dapat diubah disebut koleksi (collection) di EMT. Perilakunya seperti struktur di C, tetapi elemen-elemennya hanya bernomor dan tidak bernama.
+
+\newpage
+Fred Flintstone [1990, 1992] Saat ini elemen-elemen tidak memiliki nama, meskipun nama dapat ditetapkan untuk keperluan khusus. Elemen-elemen diakses dengan nomor.
+
+\section{Masukan dan Keluaran File (Membaca dan Menulis Data)}
+
+Anda akan sering ingin mengimpor matriks data dari sumber lain ke EMT. Tutorial ini menjelaskan banyak cara untuk mencapainya. Fungsi sederhana adalah writematrix() dan readmatrix(). Mari kita demonstrasikan cara membaca dan menulis vektor bilangan real ke sebuah file. 0.49815 0.28037 Untuk menulis data ke file, kita menggunakan fungsi writematrix(). Karena pengantar ini kemungkinan besar berada dalam direktori di mana pengguna tidak memiliki akses tulis, kita menulis data ke direktori home pengguna. Untuk notebook sendiri, ini tidak diperlukan, karena file data akan ditulis ke direktori yang sama. Sekarang kita tulis vektor kolom a’ ke file. Ini menghasilkan satu angka pada setiap baris file. Untuk membaca data, kita menggunakan readmatrix(). Dan hapus file tersebut. 0.49815 0.28037
+
+\newpage
+Fungsi writematrix() atau writetable() dapat dikonfigurasi untuk bahasa lain. Misalnya, jika Anda memiliki sistem berbahasa Indonesia (titik desimal berupa koma), Excel Anda memerlukan nilai dengan koma desimal yang dipisahkan titik koma dalam file csv (bawaannya adalah nilai yang dipisahkan koma). File "test.csv" berikut seharusnya muncul di folder Anda saat ini. Sekarang Anda dapat membuka file ini langsung dengan Excel berbahasa Indonesia. Kadang-kadang kita memiliki string dengan token seperti berikut. Untuk men-tokenisasi ini, kita mendefinisikan vektor token. f m Kemudian kita dapat menghitung berapa kali setiap token muncul dalam string, dan memasukkan hasilnya ke dalam tabel. Tulis tabel dengan judul token. f           m 1           6           7 2           5           2 Untuk statistika, EMT dapat membaca dan menulis tabel. File tersebut tampak seperti ini.
+
+\newpage
+A,B,C 0.7003664386138074,0.1875530821001213,0.3262339279660414 0.5926249243193858,0.1522927283984059,0.368140583062521 0.8065535209872989,0.7265910840408142,0.7332619844597152 Fungsi readtable() dalam bentuk paling sederhana dapat membaca ini dan mengembalikan koleksi nilai dan baris judul. Koleksi ini dapat dicetak dengan writetable() ke notebook, atau ke sebuah file. A               B         C 0.70037         0.18755   0.32623 0.59262         0.15229   0.36814 0.80655         0.72659   0.73326 Matriks nilai adalah elemen pertama dari L. Perhatikan bahwa mean() di EMT menghitung rata-rata baris- baris sebuah matriks. 0.40472 0.37102 0.75547
+
+\section{File CSV}
+
+Pertama, mari kita tulis sebuah matriks ke dalam file. Untuk keluarannya, kita membuat file di direktori kerja saat ini. Berikut isi file ini. 0.8221197733097619,0.821531098722547,0.7771240608094004 0.8482947121863489,0.3237767724883862,0.6501422353377985 0.1482301827518109,0.3297459716109594,0.6261901074210923 CSV ini dapat dibuka di sistem berbahasa Inggris ke dalam Excel dengan klik ganda. Jika Anda mendapatkan file seperti itu pada sistem berbahasa Jerman, Anda perlu mengimpor data ke dalam Excel dengan memperhatikan titik desimal.
+
+\newpage
+Tetapi titik desimal juga merupakan format bawaan EMT. Anda dapat membaca matriks dari file dengan readmatrix().
+
+\newpage
+0.82212          0.82153    0.77712 0.84829          0.32378    0.65014 0.14823          0.32975    0.62619 Dimungkinkan menulis beberapa matriks ke satu file. Perintah open() dapat membuka file untuk penulisan dengan parameter "w". Bawaannya adalah "r" untuk membaca. Matriks-matriks dipisahkan oleh satu baris kosong. Untuk membaca matriks-matriks tersebut, buka file dan panggil readmatrix() beberapa kali. 1             0           0 0             1           0 0             0           1 Di Excel atau spreadsheet serupa, Anda dapat mengekspor matriks sebagai CSV (comma separated values). Di Excel 2007, gunakan "save as" dan "other formats", lalu pilih "CSV". Pastikan tabel saat ini hanya berisi data yang ingin Anda ekspor. Berikut contohnya. Could not open the file excel-data.csv for reading! Try "trace errors" to inspect local variables after errors. printfile: open(filename,"r"); Seperti yang Anda lihat, sistem Jerman saya menggunakan titik koma sebagai pemisah dan koma desimal. Anda dapat mengubahnya di pengaturan sistem atau di Excel, tetapi hal itu tidak diperlukan untuk membaca matriks ke dalam EMT. Cara termudah untuk membaca ini ke Euler adalah readmatrix(). Semua koma diganti dengan titik menggunakan parameter
+
+\begin{quote}\ttfamily\small
+>comma. Untuk CSV berbahasa Inggris, cukup hilangkan parameter ini.
+\end{quote}
+
+Could not open the file excel-data.csv for reading! Try "trace errors" to inspect local variables after errors. readmatrix: if filename<>"" then open(filename,"r"); endif; Mari kita plot ini.
+
+\newpage
+Ada cara-cara yang lebih elementer untuk membaca data dari file. Anda dapat membuka file dan membaca angka baris demi baris. Fungsi getvectorline() akan membaca angka dari satu baris data. Secara bawaan, fungsi ini mengharapkan titik desimal. Tetapi fungsi ini juga dapat menggunakan koma desimal, jika Anda memanggil setdecimaldot(",") sebelum menggunakan fungsi ini. Fungsi berikut adalah contohnya. Fungsi ini akan berhenti di akhir file atau pada baris kosong. open(file); M=[]; repeat until eof(); v=getvectorline(3); if length(v)>0 then M=M\_v; else break; endif; end; return M; close(file); endfunction 0.82212              0    0.82153              0     0.77712 0.84829              0    0.32378              0     0.65014 0.14823              0    0.32975              0     0.62619 Dimungkinkan juga membaca semua angka dalam file itu dengan getvector(). 0.82212            0      0.82153 0      0.77712      0.84829 0      0.32378            0 Jadi sangat mudah menyimpan vektor nilai, satu nilai pada setiap baris, dan membaca kembali vektor tersebut.
+
+\newpage
+0.50303 0.50303
+
+\section{Menggunakan Tabel}
+
+Tabel dapat digunakan untuk membaca atau menulis data numerik. Sebagai contoh, kita menulis tabel dengan judul baris dan kolom ke sebuah file. one,two,three 0.09,            0.39,          0.86 0.39,            0.86,          0.71 0.2,            0.02,          0.83 Ini dapat diimpor ke Excel. Untuk membaca file di EMT, kita menggunakan readtable(). one           two        three 0.09          0.39         0.86 0.39          0.86         0.71 0.2          0.02         0.83
+
+\section{Menganalisis Satu Baris}
+
+Anda bahkan dapat mengevaluasi setiap baris secara manual. Misalkan kita memiliki satu baris dengan format berikut. 2020-11-03,Tue,1’114.05 Pertama kita dapat men-tokenisasi baris tersebut. 2020-11-03 Tue
+
+\newpage
+1’114.05
+
+\newpage
+Kemudian kita dapat mengevaluasi setiap elemen baris menggunakan evaluasi yang sesuai. 7.3816e+05 Dengan menggunakan ekspresi reguler, dimungkinkan mengekstrak hampir semua informasi dari satu baris data. Misalkan kita memiliki baris berikut dalam sebuah dokumen HTML. <tr><td>1145.45</td><td>5.6</td><td>-4.5</td><tr> Untuk mengekstrak ini, kita menggunakan ekspresi reguler yang mencari -  tanda kurung penutup >, -  string apa pun yang tidak mengandung tanda kurung dengan sub-kecocokan "(...)", -  tanda kurung pembuka dan penutup menggunakan solusi terpendek, -  sekali lagi string apa pun yang tidak mengandung tanda kurung, -  dan tanda kurung pembuka <. Ekspresi reguler agak sulit dipelajari tetapi sangat ampuh. Hasilnya adalah posisi kecocokan, string yang cocok, dan vektor string untuk sub-kecocokan. 1145.5 5.6 Berikut fungsi yang membaca semua item numerik di antara <td> dan </td>. v=[]; cp=0; repeat \{pos,s,vt\}=strxfind(line,"<td.*?>(.+?)</td>",cp); until pos==0; if length(vt)>0 then v=v|vt[1]; endif; cp=pos+strlen(s); end; return v; endfunction
+
+\newpage
+1145.45 5.6 -4.5 non-numerical
+
+\section{Membaca dari Web}
+
+Sebuah situs web atau file dengan URL dapat dibuka di EMT dan dibaca baris demi baris. Pada contoh, kita membaca versi terkini dari situs EMT. Kita menggunakan ekspresi reguler untuk memindai "Version ..." pada sebuah judul. urlopen("http://www.euler-math-toolbox.de/Programs/Changes.html"); repeat until urleof(); s=urlgetline(); k=strfind(s,"Version ",1); if k>0 then substring(s,k,strfind(s,"<",k)-1), break; endif; end; urlclose(); endfunction Version 2024-01-12
+
+\section{Masukan dan Keluaran Variabel}
+
+Anda dapat menulis sebuah variabel dalam bentuk definisi Euler ke file atau ke baris perintah. mypi = 3.141592653589793; Sebagai percobaan, kita membuat file Euler di direktori kerja EMT.
+
+\begin{quote}\ttfamily\small
+M = [ ..
+\end{quote}
+
+0.5991820585590205, 0.7960280262224293; 0.5167243983231363, 0.2996684599070898]; Sekarang kita dapat memuat file tersebut. File itu akan mendefinisikan matriks M.
+
+\newpage
+M = 0.59918       0.79603 0.51672       0.29967 Ngomong-ngomong, jika writevar() digunakan pada sebuah variabel, fungsi ini akan mencetak definisi variabel dengan nama variabel tersebut.
+
+\begin{quote}\ttfamily\small
+M = [ ..
+\end{quote}
+
+0.5991820585590205, 0.7960280262224293; 0.5167243983231363, 0.2996684599070898]; inch\$ = 0.0254; Kita juga dapat membuka file baru atau menambahkan ke file yang sudah ada. Pada contoh ini kita menambahkan ke file yang dibuat sebelumnya. M1 = 0.30287        0.15372 0.7504        0.75401 M2 = 0.27213 0.053211 0.70249 Untuk menghapus file apa pun, gunakan fileremove(). Vektor baris dalam file tidak memerlukan koma, jika setiap angka berada pada baris baru. Mari kita buat file seperti itu, dengan menulis setiap baris satu per satu dengan writeln(). M = [ 0.3448513845 0.0807510017715 0.876519562911 0.754157709472 0.688392638934
+
+\newpage
+];
+
+\newpage
+[0.34485, 0.080751, 0.87652, 0.75416, 0.68839]
+
+\begin{quote}\ttfamily\small
+>A = [42, 45, 44, 48, 50, 46, 43,   47, 45, 49, 44, 46, 45, 52, 44];
+\end{quote}
+
+\begin{quote}\ttfamily\small
+>B = [38, 40, 39, 41, 45, 37, 42,   39, 40, 38, 41, 39, 55, 40, 38];
+\end{quote}
+
+\begin{quote}\ttfamily\small
+>M = A \_ B;
+\end{quote}
+
+MesinA    MesinB 42        38 45        40 44        39 48        41 50        45 46        37 43        42 47        39 45        40 49        38 44        41 46        39 45        55 52        40 44        38 40.8 2.7516 4.3948
+
+\newpage
+\begin{quote}\ttfamily\small
+>lam = 4;
+\end{quote}
+
+\begin{quote}\ttfamily\small
+>ptepat6 = exp(-lam) * lam\textasciicircum{}6 / 6!,
+\end{quote}
+
+0.1042
+
+\begin{quote}\ttfamily\small
+>plebih7 = 1 - sum(exp(-lam) * lam\textasciicircum{}(0:7) / (0:7)!),
+\end{quote}
+
+0.051134
+
+\newpage
+[18.671, 2.192] 0.99794 0.99589 75.662 1.1634e-05 endfunction
+
+\newpage
+A function returned no value. Cannot assign this to a variable. Error in: judulweb = cekweb(), ... \textasciicircum{} Ringkasan Rata-rata Skor Metode Belajar: Metode P = 74 Metode Q = 82 Metode R = 75.1428571429 P-value ANOVA = 6.60903125738e-06
+
+
+\end{document}

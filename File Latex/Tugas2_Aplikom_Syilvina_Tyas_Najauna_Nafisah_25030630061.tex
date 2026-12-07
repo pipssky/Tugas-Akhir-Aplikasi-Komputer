@@ -1,0 +1,348 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{natbib}
+
+\title{Pengantar Euler Math Toolbox (EMT)}
+\author{Syilvina Tyas Najauna Nafisah \\ NIM: 25030630061}
+\date{\today{}}
+\renewcommand{\figurename}{Gambar}
+
+\begin{document}
+
+\maketitle
+
+\section{Pendahuluan}
+Selamat datang! Ini adalah pengantar pertama ke \emph{Euler Math Toolbox} (disingkat EMT atau Euler). EMT adalah sistem terintegrasi yang merupakan perpaduan kernel numerik Euler dan program komputer aljabar Maxima.
+\begin{itemize}
+\item Bagian numerik, GUI, dan komunikasi dengan Maxima telah dikembangkan oleh R. Grothmann, seorang profesor matematika di Universitas Eichst\"att, Jerman. Banyak algoritma numerik dan pustaka \emph{software open source} yang digunakan di dalamnya.
+\item Maxima adalah program \emph{open source} yang matang dan sangat kaya untuk perhitungan simbolik dan aritmatika tak terbatas. Software ini dikelola oleh sekelompok pengembang di internet.
+\item Beberapa program lain (\LaTeX, Povray, Tiny C Compiler, Python) dapat digunakan di Euler untuk memungkinkan perhitungan yang lebih cepat maupun tampilan atau grafik yang lebih baik.
+\end{itemize}
+
+Notebook asli bawaan EMT (dalam bahasa Inggris) dapat dibuka melalui menu \textbf{File}, kemudian pilih \emph{Open Tutorials and Example}, lalu pilih file ``00 First Steps.en''. File notebook EMT memiliki ekstensi \texttt{.en}. Melalui notebook ini kita belajar menggunakan software Euler untuk menyelesaikan berbagai masalah matematika.
+
+Untuk menambah jendela EMT, tekan [F11]. Tekan [F11] lagi untuk kembali ke tata letak favorit. Tombol [Ctrl]+[G] digunakan untuk menyembunyikan jendela grafik, dan [TAB] untuk beralih antara grafik dan teks. Baris perintah baru dapat disisipkan dengan menekan [Shift]+[Ctrl]+[Enter].
+
+\section{Komentar (Teks Uraian)}
+Komentar atau teks penjelasan dapat berisi beberapa \emph{markup} dengan sintaks sebagai berikut.
+\begin{verbatim}
+* Judul
+** Sub-Judul
+- latex: F(x) = \int_a^x f(t) \, dt
+- mathjax: \frac{x^2-1}{x-1} = x + 1
+- maxima: 'integrate(x^3,x) = integrate(x^3,x) + C
+- http://www.euler-math-toolbox.de
+- See: http://www.google.de | Google
+- image: hati.png
+\end{verbatim}
+Hasil untuk ekspresi matematika di atas, misalnya:
+\[ F(x) = \int_a^x f(t)\,dt, \qquad \frac{x^2-1}{x-1} = x+1 \]
+
+Paragraf terdiri atas satu baris panjang di editor, dan paragraf dipisahkan dengan baris kosong. Baris perintah diawali dengan \verb|>|, sedangkan komentar diawali dengan \verb|//|.
+
+\section{Baris Perintah}
+EMT berorientasi pada baris perintah. Satu atau lebih perintah dapat ditulis dalam satu baris, dan setiap perintah diakhiri dengan koma atau titik koma.
+\begin{itemize}
+\item Titik koma menyembunyikan output (hasil) dari perintah.
+\item Koma mencetak hasilnya.
+\item Setelah perintah terakhir, koma diasumsikan secara otomatis.
+\end{itemize}
+
+Pada contoh berikut, variabel $r$ diberi nilai 1,25; hasil kedua perhitungan ditampilkan.
+\begin{verbatim}
+>r=1.25; pi*r^2, 2*pi*r
+4.90873852123
+7.85398163397
+\end{verbatim}
+
+Catatan penulisan sintaks EMT:
+\begin{itemize}
+\item Gunakan titik desimal, bukan koma desimal.
+\item Gunakan \verb|*| untuk perkalian dan \verb|^| untuk pangkat.
+\item \verb|*| dan \verb|/| lebih kuat daripada \verb|+| atau \verb|-|; \verb|^| mengikat lebih kuat dari \verb|*|, sehingga \verb|pi*r^2| adalah rumus luas lingkaran.
+\item Jika perlu, tambahkan tanda kurung, seperti pada \verb|2^(2^3)|.
+\end{itemize}
+
+Perintah \verb|r = 1.25| dapat pula ditulis \verb|r := 1.25|. Baris perintah dapat diakhiri komentar yang diawali \verb|//|.
+\begin{verbatim}
+>r := 1.25 // Komentar: Menggunakan := sebagai ganti =
+1.25
+\end{verbatim}
+Argumen fungsi ditulis di dalam tanda kurung.
+\begin{verbatim}
+>sin(45°), cos(pi), log(sqrt(E))
+0.707106781187
+-1
+0.5
+\end{verbatim}
+Fungsi trigonometri bekerja dengan radian; derajat dapat dinyatakan dengan \verb|°| atau fungsi \verb|deg()|. Hasil sebelumnya dapat dirujuk dengan \verb|%|.
+\begin{verbatim}
+>(sqrt(5)+1)/2, %^2-%+1 // Memeriksa solusi x^2-x+1=0
+1.61803398875
+2
+\end{verbatim}
+
+\section{Satuan}
+EMT dapat mengubah unit satuan menjadi sistem standar internasional (SI). Tambahkan satuan di belakang angka untuk konversi sederhana.
+\begin{verbatim}
+>1miles // 1 mil = 1609,344 m
+1609.344
+\end{verbatim}
+Beberapa satuan yang dikenal EMT (semua diakhiri tanda dolar, yang boleh tidak ditulis jika \emph{easyunits} aktif):
+\begin{verbatim}
+kilometer$:=1000; km$:=kilometer$; cm$:=0.01; mm$:=0.001;
+minute$:=60; min$:=minute$; minutes$:=minute$;
+hour$:=60*minute$; h$:=hour$; hours$:=hour$; day$:=24*hour$;
+days$:=day$; d$:=day$; year$:=365.2425*day$; years$:=year$;
+y$:=year$; inch$:=0.0254; in$:=inch$; feet$:=12*inch$;
+foot$:=feet$; ft$:=feet$; yard$:=3*feet$; yards$:=yard$;
+yd$:=yard$; mile$:=1760*yard$; miles$:=mile$; kg$:=1;
+sec$:=1; ha$:=10000; Ar$:=100;
+Tagwerk$:=3408; Acre$:=4046.8564224;
+pt$:=0.376mm;
+\end{verbatim}
+Untuk konversi antar unit digunakan operator \verb|->|.
+\begin{verbatim}
+>4km -> miles, 4inch -> " mm"
+2.48548476895
+101.6 mm
+\end{verbatim}
+
+\section{Format Tampilan Nilai}
+Akurasi internal bilangan di EMT adalah standar IEEE, sekitar 16 digit desimal, namun tidak semua digit dicetak. Operator berikut mengatur tampilan satu bilangan.
+\begin{verbatim}
+>pi
+3.14159265359
+>longest pi
+3.141592653589793
+>long pi
+3.14159265359
+>short pi
+3.1416
+>shortest pi
+3.1
+>fraction pi
+312689/99532
+>short 1200*1.03^10, long E, longest pi
+1612.7
+2.71828182846
+3.141592653589793
+\end{verbatim}
+Format tampilan dapat diganti untuk semua perintah selanjutnya, dan dikembalikan dengan \verb|defformat| atau \verb|reset|.
+\begin{verbatim}
+>longestformat; pi, defformat; pi
+3.141592653589793
+3.14159265359
+\end{verbatim}
+Kernel numerik EMT bekerja dengan bilangan titik mengambang presisi ganda IEEE. Hasil numerik dapat ditampilkan sebagai pecahan.
+\begin{verbatim}
+>1/7+1/4, fraction %
+\end{verbatim}
+
+\section{Perintah Multibaris}
+Perintah multibaris membentang di beberapa baris yang dihubungkan dengan \verb|...| di setiap akhir baris, kecuali baris terakhir. Gunakan [Ctrl]+[Enter] untuk membuat pindah baris, dan [Ctrl]+[Backspace] untuk menggabungkan baris ke baris sebelumnya.
+\begin{verbatim}
+>a=4; b=15; c=2; // menyelesaikan a*x^2+b*x+c=0 secara manual ...
+ D=sqrt(b^2/(a^2*4)-c/a); ...
+ -b/(2*a) + D, ...
+ -b/(2*a) - D
+-0.138444501319
+-3.61155549868
+\end{verbatim}
+
+\section{Menampilkan Daftar Variabel}
+Perintah \verb|listvar| menampilkan semua variabel buatan pengguna.
+\begin{verbatim}
+>listvar
+r    1.25
+a    4
+b    15
+c    2
+D    1.73655549868123
+\end{verbatim}
+Variabel lain dapat ditampilkan dengan menambahkan string yang termuat di nama variabel. EMT membedakan huruf besar dan kecil, sehingga \verb|d| berbeda dengan \verb|D|. Contoh berikut menampilkan semua unit yang berakhiran ``m'':
+\begin{verbatim}
+>listvar m$
+km$       1000
+cm$       0.01
+mm$       0.001
+nm$       1853.24496
+gram$     0.001
+m$        1
+hquantum$ 6.62606957e-34
+atm$      101325
+\end{verbatim}
+Untuk menghapus variabel digunakan \verb|remvalue|.
+\begin{verbatim}
+>remvalue a,b,c,D
+>D
+Variable D not found!
+\end{verbatim}
+
+\section{Menampilkan Panduan}
+Panduan penggunaan perintah atau fungsi dibuka dengan menekan [F1], atau dengan mengklik dua kali pada nama fungsi.
+\begin{verbatim}
+>intrandom(10,6)
+[4, 2, 6, 2, 4, 2, 3, 2, 2, 6]
+>random(10)
+[0.270906, 0.704419, 0.217693, 0.445363, 0.308411, 0.914541,
+0.193585, 0.463387, 0.095153, 0.595017]
+>normal(10)
+[-0.495418, 1.6463, -0.390056, -1.98151, 3.44132, 0.308178,
+-0.733427, -0.526167, 1.10018, 0.108453]
+\end{verbatim}
+
+\section{Matriks dan Vektor}
+EMT mengerti ``bahasa matriks''. Vektor atau matriks didefinisikan dengan tanda kurung siku; elemen dalam satu baris dipisahkan koma, antar baris dipisahkan titik koma.
+\begin{verbatim}
+>v=[4,5,6,3,2,1]
+[4, 5, 6, 3, 2, 1]
+>A=[1,2,3;4,5,6;7,8,9]
+\end{verbatim}
+\[ A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix} \]
+Vektor juga dapat dibuat dengan rentang nilai menggunakan tanda titik dua.
+\begin{verbatim}
+>c=1:5
+[1, 2, 3, 4, 5]
+>w=0:0.1:1
+[0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
+>mean(w^2)
+0.35
+\end{verbatim}
+
+\section{Bilangan Kompleks}
+Bilangan imajiner ditulis dengan huruf \verb|I| (besar), dan ditampilkan sebagai \verb|i|. Beberapa fungsi:
+\begin{itemize}
+\item \verb|re(x)|: bagian riil bilangan kompleks $x$.
+\item \verb|im(x)|: bagian imajiner bilangan kompleks $x$.
+\item \verb|complex(x)|: mengubah bilangan riil $x$ menjadi kompleks.
+\item \verb|conj(x)|: konjugat bilangan kompleks $x$.
+\item \verb|arg(x)|: argumen (sudut dalam radian) bilangan kompleks $x$.
+\item \verb|real(x)|: mengubah $x$ menjadi bilangan riil.
+\end{itemize}
+\begin{verbatim}
+>z=2+3*I, re(z), im(z), conj(z), arg(z), deg(arg(z)), deg(arctan(3/2))
+2+3i
+2
+3
+2-3i
+0.982793723247
+56.309932474
+56.309932474
+>deg(arg(I)) // 90°
+90
+>sqrt(-1)
+Floating point error! Error in sqrt
+>sqrt(complex(-1))
+0+1i
+>complex(-1), sqrt(%)
+-1+0i  0+1i
+\end{verbatim}
+EMT menganggap semua hasil perhitungan berupa bilangan riil dan tidak otomatis mengubahnya ke kompleks, sehingga $\sqrt{-1}$ menghasilkan kesalahan kecuali digunakan \verb|complex|.
+
+\section{Matematika Simbolik}
+EMT dapat melakukan perhitungan simbolik (eksak) dengan bantuan Maxima. Ekspresi yang diawali \verb|&| dikerjakan oleh Maxima.
+\begin{verbatim}
+>&(a+b)^2
+>&expand((a+b)^2), &factor(x^2+5*x+6)
+>&solve(a*x^2+b*x+c,x) // rumus abc
+>&(a^2-b^2)/(a+b), &ratsimp(%)
+\end{verbatim}
+Hasilnya, secara berturut-turut:
+\begin{gather*}
+(a+b)^2 \qquad a^2 + 2ab + b^2 \qquad (x+2)(x+3) \\
+x = \frac{-b \pm \sqrt{b^2-4ac}}{2a} \qquad \frac{a^2-b^2}{a+b} = a-b
+\end{gather*}
+Faktorial:
+\begin{verbatim}
+>10!        // modus EMT
+3628800
+>&10!       // simbolik dengan Maxima
+3628800
+\end{verbatim}
+Perintah Maxima dapat dipakai langsung dengan awalan \verb|::| (modus kompatibilitas), atau sintaks asli Maxima dengan awalan \verb|:::| (harus ada spasi sesudahnya).
+\begin{verbatim}
+>factor(1000)        // EMT
+[2, 2, 2, 5, 5, 5]
+>:: factor(1000)     // Maxima: 2^3 5^3
+>:: factor(20!)      // 2^18 3^8 5^4 7^2 11 13 17 19
+>::: binomial(5,2);  // 10
+>::: binomial(m,4);  // C(m,4)=m!/(4!(m-4)!)
+>::: trigexpand(cos(x+y));
+cos(x) cos(y) - sin(x) sin(y)
+>::: trigexpand(sin(x+y));
+cos(x) sin(y) + sin(x) cos(y)
+>::: trigsimp(((1-sin(x)^2)*cos(x))/cos(x)^2+tan(x)*sec(x)^2)
+\end{verbatim}
+Untuk menyimpan ekspresi simbolik ke variabel digunakan \verb|&=|, dan substitusi nilai dengan \verb|with|.
+\begin{verbatim}
+>p1 &= (x^3+1)/(x+1)
+>&ratsimp(p1)               // x^2 - x + 1
+>&p1 with x=3               // (3^3+1)/(3+1) = 7
+>&p1 with x=a+b, &ratsimp(%)
+>&diff(p1,x)                // turunan p1 terhadap x
+>&integrate(p1,x)           // integral p1 terhadap x
+\end{verbatim}
+Hasil dari beberapa perintah tersebut:
+\[ \int \frac{x^3+1}{x+1}\,dx = \int (x^2-x+1)\,dx = \frac{2x^3 - 3x^2 + 6x}{6} + C \]
+
+\section{Tampilan Matematika Simbolik dengan \LaTeX}
+Hasil perhitungan simbolik dapat ditampilkan lebih bagus dengan \LaTeX\ dengan menambahkan tanda dolar (\verb|$|) di depan tanda \verb|&| pada setiap perintah Maxima. Hal ini hanya berfungsi apabila komputer sudah terpasang software \LaTeX.
+\begin{verbatim}
+>$&(a+b)^2
+>$&expand((a+b)^2), $&factor(x^2+5*x+6)
+>$&solve(a*x^2+b*x+c,x) // rumus abc
+>$&(a^2-b^2)/(a+b), $&ratsimp(%)
+\end{verbatim}
+
+\section{Soal Latihan Matematika}
+
+\subsection*{Soal 1}
+Diketahui sebuah lingkaran dengan diameter 14 cm. Hitunglah:
+\begin{enumerate}
+\item[a.] luas lingkaran,
+\item[b.] keliling lingkaran.
+\end{enumerate}
+\begin{verbatim}
+> d = 14;
+> r = d/2;
+> L = pi*r^2,
+153.938040026
+> K = 2*pi*r
+43.9822971503
+\end{verbatim}
+Jadi $L = \pi r^2 = 49\pi \approx 153{,}94$ cm$^2$ dan $K = 2\pi r = 14\pi \approx 43{,}98$ cm.
+
+\subsection*{Soal 2}
+Berikut nilai kuis matematika dari 5 mahasiswa statistika: 70, 80, 75, 90, 85. Tentukan rata-rata, varians populasi, dan simpangan baku populasi.
+\begin{verbatim}
+> nilai = [70,80,75,90,85];
+> mean(nilai),
+80
+> mean((nilai-mean(nilai))^2),
+50
+> sqrt(mean((nilai-mean(nilai))^2)),
+7.07106781187
+\end{verbatim}
+Jadi rata-rata $=80$, varians populasi $=50$, dan simpangan baku populasi $=\sqrt{50}\approx 7{,}07$.
+
+\subsection*{Soal 3}
+Tentukan akar-akar persamaan kuadrat $x^2 - 5x + 6 = 0$.
+\begin{verbatim}
+> &solve(x^2 - 5*x + 6 = 0,x)
+[x = 3, x = 2]
+\end{verbatim}
+Jadi $x_1 = 3$ dan $x_2 = 2$.
+
+\section{Penutup}
+Demikian pengantar singkat penggunaan software EMT. Masih banyak kemampuan EMT yang dapat dipelajari dan dipraktikkan, misalnya dengan mencari soal-soal dari buku Matematika dan menyelesaikannya menggunakan perintah-perintah EMT di atas.
+
+\vspace{1cm}
+\noindent Nama: Syilvina Tyas Najauna Nafisah \\
+NIM: 25030630061
+
+\end{document}

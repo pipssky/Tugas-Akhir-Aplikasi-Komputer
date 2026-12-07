@@ -1,0 +1,1539 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\title{Menggambar Grafik 2D dengan EMT}
+\author{Syilvina Tyas Najauna Nafisah \\ NIM 25030630061}
+\date{\today{}}
+\renewcommand{\figurename}{Gambar}
+\usepackage{natbib}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[margin=2.5cm]{geometry}
+\graphicspath{{gambar/}}
+
+\lstdefinestyle{emt}{basicstyle=\ttfamily\footnotesize,breaklines=true,
+  columns=fullflexible,keepspaces=true,frame=single,
+  backgroundcolor=\color[gray]{0.96},showstringspaces=false}
+\lstdefinestyle{hasil}{basicstyle=\ttfamily\footnotesize,breaklines=true,
+  columns=fullflexible,keepspaces=true}
+\lstnewenvironment{emt}{\lstset{style=emt}}{}
+\lstnewenvironment{hasil}{\lstset{style=hasil}}{}
+
+\newcommand{\gambar}[3][0.6]{%
+\begin{figure}[!h]
+\centering
+\includegraphics[width=#1\textwidth]{#2}
+\caption{#3}
+\end{figure}}
+
+\begin{document}
+
+\maketitle
+
+\section{Menggambar Grafik 2D dengan EMT}
+Notebook ini menjelaskan tentang cara menggambar berbagaikurva dan grafik 2D dengan software EMT. EMT menyediakan fungsi \texttt{plot2d()} untuk menggambar berbagai kurva dan grafik dua dimensi (2D).
+
+
+\subsection{Grafik Dasar}
+Berikut adalah fungsi-fungsi dasar untuk membuat grafik. Terdapat koordinat layar, yang selalu berkisar dari 0 sampai 1024 pada setiap sumbu, terlepas dari apakah layarnya persegi atau tidak. Selain itu terdapat koordinat plot, yang dapat diatur dengan \texttt{setplot()}. Pemetaan antara kedua koordinat tersebut bergantung pada jendela plot yang sedang aktif. Misalnya, \texttt{shrinkwindow()} bawaan menyisakan ruang untuk label sumbu dan judul plot.
+
+Pada contoh ini, kita hanya menggambar beberapa garis acak dengan berbagai warna. Untuk detail fungsi-fungsi ini, pelajari fungsi-fungsi inti EMT.
+
+\begin{emt}
+>clg; // clear screen
+>window(0,0,1024,1024); // use all of the window
+>setplot(0,1,0,1); // set plot coordinates
+>hold on; // start overwrite mode
+>n=100; X=random(n,2); Y=random(n,2); // get random points
+>colors=rgb(random(n),random(n),random(n)); // get random colors
+>loop 1 to n; color(colors[#]); plot(X[#],Y[#]); end; // plot
+>hold off; // end overwrite mode
+>insimg; // insert to notebook
+\end{emt}
+\gambar{image199.jpg}{Hasil plot: Grafik Dasar}
+\begin{emt}
+>reset;
+\end{emt}
+Grafik perlu ditahan (hold), karena perintah \texttt{plot()} akan menghapus jendela plot.
+
+Untuk menghapus semua yang telah kita gambar, kita gunakan \texttt{reset()}.
+
+Untuk menampilkan gambar hasil plot di layar notebook, perintah \texttt{plot2d()} dapat diakhiri dengan titik dua (:). Cara lain adalah perintah \texttt{plot2d()} diakhiri dengan titik koma (;), kemudian menggunakan perintah \texttt{insimg()} untuk menampilkan gambar hasil plot.
+
+Sebagai contoh lain, kita menggambar sebuah plot sebagai sisipan (inset) di dalam plot lain. Hal ini dilakukan dengan mendefinisikan jendela plot yang lebih kecil. Perhatikan bahwa jendela ini tidak menyediakan ruang untuk label sumbu di luar jendela plot, sehingga kita perlu menambahkan margin sesuai kebutuhan. Perhatikan juga bahwa kita menyimpan dan memulihkan jendela penuh, serta menahan plot yang sedang aktif ketika menggambar plot sisipan.
+
+\begin{emt}
+>plot2d("x^3-x");
+>xw=200; yw=100; ww=300; hw=300;
+>ow=window();
+>window(xw,yw,xw+ww,yw+hw);
+>hold on;
+>barclear(xw-50,yw-10,ww+60,ww+60);
+>plot2d("x^4-x",grid=6):
+\end{emt}
+\gambar{image136.png}{Hasil plot: Grafik Dasar}
+\begin{emt}
+>hold off;
+>window(ow);
+\end{emt}
+Plot dengan beberapa gambar sekaligus dapat dibuat dengan cara yang sama. Untuk itu tersedia fungsi utilitas \texttt{figure()}.
+
+
+\subsection{Aspek Plot}
+Plot bawaan menggunakan jendela plot berbentuk persegi. Anda dapat mengubahnya dengan fungsi \texttt{aspect()}. Jangan lupa mengatur ulang aspek tersebut setelahnya. Anda juga dapat mengubah pengaturan bawaan ini melalui menu ``Set Aspect'' ke rasio aspek tertentu atau ke ukuran jendela grafik saat ini.
+
+Namun Anda juga dapat mengubahnya hanya untuk satu plot. Untuk itu, ukuran area plot saat ini diubah, dan jendela diatur sedemikian rupa sehingga label memiliki ruang yang cukup.
+
+\begin{emt}
+>aspect(2); // rasio panjang dan lebar 2:1
+>plot2d(["sin(x)","cos(x)"],0,2pi):
+\end{emt}
+\gambar{image343.png}{Hasil plot: Aspek Plot}
+\begin{emt}
+>aspect();
+>reset;
+\end{emt}
+Fungsi \texttt{reset()} mengembalikan pengaturan bawaan plot, termasuk rasio aspek.
+
+
+\section{Plot 2D di Euler}
+EMT Math Toolbox memiliki plot 2D, baik untuk data maupun fungsi. EMT menggunakan fungsi plot2d. Fungsi ini dapat menggambar fungsi dan data.
+
+Plot dapat pula dibuat di Maxima menggunakan Gnuplot atau di Python menggunakan Math Plot Lib. Euler dapat membuat plot 2D dari
+
+\begin{itemize}
+\item ekspresi
+\item fungsi, variabel, atau kurva parametrik,
+\item vektor nilai-nilai x-y,
+\item awan titik pada bidang,
+\item kurva implisit dengan level atau daerah level.
+\item Fungsi kompleks
+\end{itemize}
+Gaya plot mencakup berbagai gaya untuk garis dan titik, plot batang, dan plot berarsir.
+
+
+\section{Plot Ekspresi atau Variabel}
+Sebuah ekspresi dalam ``x'' (misalnya ``4*x\^{}2'') atau nama sebuah fungsi (misalnya ``f'') menghasilkan grafik dari fungsi tersebut.
+
+Berikut contoh paling dasar, yang menggunakan rentang bawaan dan mengatur rentang y yang sesuai agar grafik fungsi terlihat pas.
+
+Catatan: Jika Anda mengakhiri baris perintah dengan titik dua ``:'', plot akan disisipkan ke dalam jendela teks. Jika tidak, tekan TAB untuk melihat plot apabila jendela plot tertutup.
+
+\begin{emt}
+>plot2d("x^2"):
+\end{emt}
+\gambar{image291.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>aspect(1.5); plot2d("x^3-x"):
+\end{emt}
+\gambar{image340.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>a:=5.6; plot2d("exp(-a*x^2)/a"); insimg(30); // menampilkan gambar hasil plot setinggi 25
+\end{emt}
+\gambar{image87.png}{Hasil plot: Plot Ekspresi atau Variabel}
+Dari beberapa contoh sebelumnya Anda dapat melihat bahwa aslinya gambar plot menggunakan sumbu X dengan rentang nilai dari -2 sampai dengan 2. Untuk mengubah rentang nilai X dan Y, Anda dapat menam-bahkan nilai-nilai batas X (dan Y) di belakang ekspresi yang digambar.
+
+Rentang plot diatur dengan parameter-parameter berikut
+
+\begin{itemize}
+\item a,b: rentang x (bawaan -2,2)
+\item c,d: rentang y (bawaan: menyesuaikan dengan nilai)
+\item r: sebagai alternatif, radius di sekitar pusat plot
+\item cx,cy: koordinat pusat plot (bawaan 0,0)
+\end{itemize}
+\begin{emt}
+>plot2d("x^3-x",-1,2):
+\end{emt}
+\gambar{image325.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d("sin(x)",-2*pi,2*pi): // plot sin(x) pada interval [-2pi, 2pi]
+\end{emt}
+\gambar{image342.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d("cos(x)","sin(3*x)",xmin=0,xmax=2pi):
+\end{emt}
+\gambar{image81.png}{Hasil plot: Plot Ekspresi atau Variabel}
+Alternatif selain titik dua adalah perintah insimg(lines), yang menyisipkan plot dengan menempati sejumlah baris teks tertentu.
+
+Pada opsi, plot dapat diatur agar muncul
+
+\begin{itemize}
+\item di jendela terpisah yang ukurannya dapat diubah,
+\item di jendela notebook.
+\end{itemize}
+Gaya yang lebih beragam dapat dicapai dengan perintah plot khusus. Bagaimanapun, tekan tombol tab untuk melihat plot jika plot tersebut tersembunyi.
+
+Untuk membagi jendela menjadi beberapa plot, gunakan perintah \texttt{figure()}. Pada contoh, kita menggambar x\^{}1 sampai x\^{}4 ke dalam 4 bagian jendela. figure(0) mengatur ulang jendela ke bawaan.
+
+\begin{emt}
+>reset;
+>figure(2,2); ...
+>for n=1 to 4; figure(n); plot2d("x^"+n); end; ...
+>figure(0):
+\end{emt}
+\gambar{image341.png}{Hasil plot: Plot Ekspresi atau Variabel}
+Pada \texttt{plot2d()}, tersedia gaya alternatif dengan grid=x. Sebagai gambaran umum, kita tampilkan berbagai gaya grid dalam satu gambar (lihat perintah \texttt{figure()} di bawah). Gaya grid=0 tidak disertakan, karena tidak menampilkan grid maupun bingkai.
+
+\begin{emt}
+>figure(3,3); ...
+>for k=1:9; figure(k); plot2d("x^3-x",-2,1,grid=k); end; ...
+>figure(0):
+\end{emt}
+\gambar{image134.png}{Hasil plot: Plot Ekspresi atau Variabel}
+Jika argumen \texttt{plot2d()} berupa sebuah ekspresi diikuti empat bilangan, maka bilangan-bilangan tersebut adalah rentang x dan y untuk plot.
+
+Sebagai alternatif, a, b, c, d dapat ditentukan sebagai parameter penugasan, yaitu a=... dan seterusnya.
+
+Pada contoh berikut, kita mengubah gaya grid, menambahkan label, dan menggunakan label vertikal untuk sumbu y.
+
+\begin{emt}
+>aspect(1.5); plot2d("sin(x)",0,2pi,-1.2,1.2,grid=3,xl="x",yl="sin(x)"):
+\end{emt}
+\gambar{image124.jpg}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d("sin(x)+cos(2*x)",0,4pi):
+\end{emt}
+\gambar{image135.png}{Hasil plot: Plot Ekspresi atau Variabel}
+Gambar yang dihasilkan dengan menyisipkan plot ke dalam jendela teks disimpan di direktori yang sama dengan notebook, secara bawaan dalam subdirektori bernama ``images''. Gambar-gambar tersebut juga digunakan oleh ekspor HTML.
+
+Anda cukup menandai gambar mana pun dan menyalinnya ke clipboard dengan Ctrl-C. Tentu saja, Anda juga dapat mengekspor grafik saat ini dengan fungsi-fungsi pada menu File.
+
+Fungsi atau ekspresi pada plot2d dievaluasi secara adaptif. Untuk kecepatan yang lebih tinggi, matikan plot adaptif dengan \texttt{<adaptive} dan tentukan jumlah subinterval dengan n=... Hal ini hanya diperlukan dalam kasus yang jarang.
+
+\begin{emt}
+>plot2d("sign(x)*exp(-x^2)",-1,1,<adaptive,n=10000):
+\end{emt}
+\gambar{image273.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d("x^x",r=1.2,cx=1,cy=1):
+\end{emt}
+\gambar{image138.png}{Hasil plot: Plot Ekspresi atau Variabel}
+Perhatikan bahwa x\^{}x tidak terdefinisi untuk x<=0. Fungsi plot2d menangkap kesalahan ini, dan mulai menggambar segera setelah fungsi terdefinisi. Hal ini berlaku untuk semua fungsi yang mengembalikan NAN di luar daerah definisinya.
+
+\begin{emt}
+>plot2d("log(x)",-0.1,2):
+\end{emt}
+\gambar{image285.png}{Hasil plot: Plot Ekspresi atau Variabel}
+Parameter \texttt{square=true} (atau \texttt{>square}) memilih rentang y secara otomatis sehingga hasilnya berupa jendela plot persegi. Perhatikan bahwa secara bawaan, Euler menggunakan ruang persegi di dalam jendela plot.
+
+\begin{emt}
+>plot2d("x^3-x",>square):
+\end{emt}
+\gambar{image139.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d(''integrate("sin(x)*exp(-x^2)",0,x)'',0,2): // plot integral
+\end{emt}
+\gambar{image62.png}{Hasil plot: Plot Ekspresi atau Variabel}
+Jika Anda memerlukan lebih banyak ruang untuk label y, panggil \texttt{shrinkwindow()} dengan parameter smaller, atau atur nilai positif untuk ``smaller'' pada \texttt{plot2d()}.
+
+\begin{emt}
+>plot2d("gamma(x)",1,10,yl="y-values",smaller=6,<vertical):
+\end{emt}
+\gambar{image312.png}{Hasil plot: Plot Ekspresi atau Variabel}
+Ekspresi simbolik juga dapat digunakan, karena disimpan sebagai ekspresi string sederhana.
+
+\begin{emt}
+>x=linspace(0,2pi,1000); plot2d(sin(5x),cos(7x)):
+\end{emt}
+\gambar{image59.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>a:=5.6; expr &= exp(-a*x^2)/a; // define expression
+>plot2d(expr,-2,2): // plot from -2 to 2
+\end{emt}
+\gambar{image87.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d(expr,r=1,thickness=2): // plot in a square around (0,0)
+\end{emt}
+\gambar{image108.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d(&diff(expr,x),>add,style="--",color=red): // add another plot
+\end{emt}
+\gambar{image212.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d(&diff(expr,x,2),a=-2,b=2,c=-2,d=1): // plot in rectangle
+\end{emt}
+\gambar{image272.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d(&diff(expr,x),a=-2,b=2,>square): // keep plot square
+\end{emt}
+\gambar{image142.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d("x^2",0,1,steps=1,color=red,n=10):
+\end{emt}
+\gambar{image177.png}{Hasil plot: Plot Ekspresi atau Variabel}
+\begin{emt}
+>plot2d("x^2",>add,steps=2,color=blue,n=10):
+\end{emt}
+\gambar{image95.png}{Hasil plot: Plot Ekspresi atau Variabel}
+
+\section{Fungsi dengan Satu Parameter}
+Fungsi plot yang terpenting untuk plot bidang datar adalah \texttt{plot2d()}. Fungsi ini diimplementasikan dalam bahasa Euler pada berkas ``plot.e'', yang dimuat saat program dimulai.
+
+Berikut beberapa contoh yang menggunakan sebuah fungsi. Seperti biasa di EMT, untuk fungsi yang bekerja pada fungsi atau ekspresi lain, Anda dapat memberikan parameter tambahan (selain x) yang bukan variabel global kepada fungsi tersebut dengan parameter titik koma atau dengan call collection.
+
+\begin{emt}
+>function f(x,a) := x^2/a+a*x^2-x; // define a function
+>a=0.3; plot2d("f",0,1;a): // plot with a=0.3
+\end{emt}
+\gambar{image4.png}{Hasil plot: Fungsi dengan Satu Parameter}
+\begin{emt}
+>plot2d("f",0,1;0.4): // plot with a=0.4
+\end{emt}
+\gambar{image132.png}{Hasil plot: Fungsi dengan Satu Parameter}
+\begin{emt}
+>plot2d({{"f",0.2}},0,1): // plot with a=0.2
+\end{emt}
+\gambar{image9.png}{Hasil plot: Fungsi dengan Satu Parameter}
+\begin{emt}
+>plot2d({{"f(x,b)",b=0.1}},0,1): // plot with 0.1
+\end{emt}
+\gambar{image305.png}{Hasil plot: Fungsi dengan Satu Parameter}
+\begin{emt}
+>function f(x) := x^3-x; ...
+>plot2d("f",r=1):
+\end{emt}
+\gambar{image10.png}{Hasil plot: Fungsi dengan Satu Parameter}
+Berikut ringkasan fungsi-fungsi yang diterima
+
+\begin{itemize}
+\item ekspresi atau ekspresi simbolik dalam x
+\item fungsi atau fungsi simbolik berdasarkan nama, seperti ``f''
+\item fungsi simbolik cukup dengan nama f
+\end{itemize}
+Fungsi \texttt{plot2d()} juga menerima fungsi simbolik. Untuk fungsi simbolik, cukup menggunakan namanya saja.
+
+\begin{emt}
+>function f(x) &= diff(x^x,x)
+\end{emt}
+\[ x^x\,(\log(x)+1) \]
+\begin{emt}
+>plot2d(f,0,2):
+\end{emt}
+\gambar{image271.png}{Hasil plot: Fungsi dengan Satu Parameter}
+Tentu saja, untuk ekspresi atau ekspresi simbolik, nama variabelnya sudah cukup untuk menggambarnya.
+
+\begin{emt}
+>expr &= sin(x)*exp(-x)
+\end{emt}
+\[ E^{-x}\sin(x) \]
+\begin{emt}
+>plot2d(expr,0,3pi):
+\end{emt}
+\gambar{image222.png}{Hasil plot: Fungsi dengan Satu Parameter}
+\begin{emt}
+>function f(x) &= x^x;
+>plot2d(f,r=1,cx=1,cy=1,color=blue,thickness=2);
+>plot2d(&diff(f(x),x),>add,color=red,style="-.-"):
+\end{emt}
+\gambar{image205.png}{Hasil plot: Fungsi dengan Satu Parameter}
+Untuk gaya garis tersedia berbagai opsi.
+
+\begin{itemize}
+\item style=``...'': Pilih dari ``'', ``/'', ``\textbackslash{}'', ``\textbackslash{}/''.
+\item color: Lihat di bawah untuk warna.
+\item thickness: Bawaannya 1.
+\end{itemize}
+Warna dapat dipilih dari warna bawaan, atau sebagai warna RGB.
+
+0..15: indeks warna bawaan.
+
+\begin{itemize}
+\item konstanta warna: white, black, red, green, blue, cyan, olive, lightgray, gray, darkgray, orange, lightgreen, turquoise, lightblue, lightorange, yellow
+\item rgb(red,green,blue): parameter berupa bilangan real dalam [0,1].
+\end{itemize}
+\begin{emt}
+>plot2d("exp(-x^2)",r=2,color=red,thickness=3,style="--"):
+\end{emt}
+\gambar{image157.png}{Hasil plot: Fungsi dengan Satu Parameter}
+Berikut tampilan warna-warna yang telah ditentukan di EMT.
+
+\begin{emt}
+>aspect(2); columnsplot(ones(1,16),lab=0:15,grid=0,color=0:15):
+\end{emt}
+\gambar{image286.png}{Hasil plot: Fungsi dengan Satu Parameter}
+Tetapi Anda dapat menggunakan warna apa pun.
+
+\begin{emt}
+>columnsplot(ones(1,16),grid=0,color=rgb(0,0,linspace(0,1,15))):
+\end{emt}
+\gambar{image146.png}{Hasil plot: Fungsi dengan Satu Parameter}
+
+\section{Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Menggambar lebih dari satu fungsi (beberapa fungsi) ke dalam satu jendela dapat dilakukan dengan berbagai cara. Salah satu caranya adalah menggunakan \texttt{>add} pada beberapa pemanggilan plot2d, kecuali pemanggilan pertama. Kita telah menggunakan fitur ini pada contoh-contoh di atas.
+
+\begin{emt}
+>aspect(); plot2d("cos(x)",r=2,grid=6); plot2d("x",style=".",>add):
+\end{emt}
+\gambar{image86.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+\begin{emt}
+>aspect(1.5); plot2d("sin(x)",0,2pi); plot2d("cos(x)",color=blue,style="--",>add):
+\end{emt}
+\gambar{image155.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Salah satu kegunaan \texttt{>add} adalah untuk menambahkan titik pada kurva.
+
+\begin{emt}
+>plot2d("sin(x)",0,pi); plot2d(2,sin(2),>points,>add):
+\end{emt}
+\gambar{image307.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Kita menambahkan titik potong dengan sebuah label (pada posisi ``cl'' untuk center left, yaitu tengah kiri), dan menyisipkan hasilnya ke dalam notebook. Kita juga menambahkan judul pada plot.
+
+\begin{emt}
+>plot2d(["cos(x)","x"],r=1.1,cx=0.5,cy=0.5, ...
+color=[black,blue],style=["-","."], ...
+grid=1);
+>x0=solve("cos(x)-x",1); ...
+plot2d(x0,x0,>points,>add,title="Intersection Demo"); ...
+label("cos(x) = x",x0,x0,pos="cl",offset=20):
+\end{emt}
+\gambar{image140.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Pada demo berikut, kita menggambar fungsi sinc(x)=sin(x)/x beserta ekspansi Taylor ke-8 dan ke-16-nya. Ekspansi ini kita hitung menggunakan Maxima melalui ekspresi simbolik. Plot ini dibuat dengan perintah multibaris berikut yang berisi tiga pemanggilan \texttt{plot2d()}. Pemanggilan kedua dan ketiga memakai flag
+
+add, yang membuat plot menggunakan rentang sebelumnya.
+
+Kita menambahkan kotak label yang menjelaskan fungsi-fungsi tersebut.
+
+\begin{emt}
+>$taylor(sin(x)/x,x,0,4)
+\end{emt}
+\[ \frac{x^4}{120}-\frac{x^2}{6}+1 \]
+\begin{emt}
+>plot2d("sinc(x)",0,4pi,color=green,thickness=2); ...
+plot2d(&taylor(sin(x)/x,x,0,8),>add,color=blue,style="--"); ...
+plot2d(&taylor(sin(x)/x,x,0,16),>add,color=red,style="-.-"); ...
+labelbox(["sinc","T8","T16"],styles=["-","--","-.-"], ...
+colors=[black,blue,red]):
+\end{emt}
+\gambar{image231.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Pada contoh berikut, kita membangkitkan Polinomial Bernstein.
+
+\[ B_i(x) = \binom{n}{i}\, x^i (1-x)^{n-i} \]
+\begin{emt}
+>plot2d("(1-x)^10",0,1); // plot first function
+>for i=1 to 10; plot2d("bin(10,i)*x^i*(1-x)^(10-i)",>add); end;
+>insimg;
+\end{emt}
+\gambar{image84.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Metode kedua adalah menggunakan sepasang matriks nilai-x dan matriks nilai-y yang berukuran sama.
+
+Kita membangkitkan matriks nilai dengan satu Polinomial Bernstein pada setiap barisnya. Untuk itu, kita cukup menggunakan vektor kolom i. Lihat pengantar tentang bahasa matriks untuk mempelajari detail lebih lanjut.
+
+\begin{emt}
+>x=linspace(0,1,500);
+>n=10; k=(0:n)'; // n is row vector, k is column vector
+>y=bin(n,k)*x^k*(1-x)^(n-k); // y is a matrix then
+>plot2d(x,y):
+\end{emt}
+\gambar{image209.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Perhatikan bahwa parameter warna dapat berupa vektor. Dalam hal ini setiap warna digunakan untuk setiap baris matriks.
+
+\begin{emt}
+>x=linspace(0,1,200); y=x^(1:10)'; plot2d(x,y,color=1:10):
+\end{emt}
+\gambar{image70.jpg}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Metode lain adalah menggunakan vektor ekspresi (string). Anda kemudian dapat menggunakan larik warna, larik gaya, dan larik ketebalan dengan panjang yang sama.
+
+\gambar{image292.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+\begin{emt}
+>plot2d(["sin(x)","cos(x)"],0,2pi,color=4:5):
+>plot2d(["sin(x)","cos(x)"],0,2pi): // plot vector of expressions
+\end{emt}
+\gambar{image15.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Kita dapat memperoleh vektor semacam itu dari Maxima menggunakan \texttt{makelist()} dan \texttt{mxm2str()}.
+
+\begin{emt}
+>v &= makelist(binomial(10,i)*x^i*(1-x)^(10-i),i,0,10) // make list
+\end{emt}
+\begin{hasil}
+      10  9  8 2  7 3
+[(1 - x) , 10 (1 - x) x, 45 (1 - x) x , 120 (1 - x) x ,
+      6 4  5 5  4 6  3 7
+210 (1 - x) x , 252 (1 - x) x , 210 (1 - x) x , 120 (1 - x) x ,
+    2 8  9  10
+45 (1 - x) x , 10 (1 - x) x , x ]
+\end{hasil}
+\begin{emt}
+>mxm2str(v) // get a vector of strings from the symbolic vector
+\end{emt}
+\begin{hasil}
+(1-x)^10
+10*(1-x)^9*x
+45*(1-x)^8*x^2
+120*(1-x)^7*x^3
+210*(1-x)^6*x^4
+252*(1-x)^5*x^5
+210*(1-x)^4*x^6
+120*(1-x)^3*x^7
+45*(1-x)^2*x^8
+10*(1-x)*x^9 x^10
+\end{hasil}
+\begin{emt}
+>plot2d(mxm2str(v),0,1): // plot functions
+\end{emt}
+\gambar{image228.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Alternatif lain adalah menggunakan bahasa matriks Euler.
+
+Jika sebuah ekspresi menghasilkan matriks fungsi, dengan satu fungsi pada setiap barisnya, semua fungsi tersebut akan digambar ke dalam satu plot.
+
+Untuk itu, gunakan vektor parameter dalam bentuk vektor kolom. Jika larik warna ditambahkan, warna tersebut akan digunakan untuk setiap baris plot.
+
+\begin{emt}
+>n=(1:10)'; plot2d("x^n",0,1,color=1:10):
+\end{emt}
+\gambar{image70.jpg}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Ekspresi dan fungsi satu baris dapat mengakses variabel global.
+
+Jika Anda tidak dapat menggunakan variabel global, Anda perlu menggunakan fungsi dengan parameter tambahan, dan memberikan parameter ini sebagai parameter titik koma.
+
+Berhati-hatilah untuk menaruh semua parameter penugasan di akhir perintah plot2d. Pada contoh ini kita memberikan a=5 ke fungsi f, yang kita gambar dari -10 sampai 10.
+
+\gambar{image219.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+\begin{emt}
+>function f(x,a) := 1/a*exp(-x^2/a); ...
+>plot2d("f",-10,10;5,thickness=2,title="a=5"):
+\end{emt}
+Sebagai alternatif, gunakan koleksi dengan nama fungsi dan semua parameter tambahan. Daftar khusus ini disebut call collection, dan itulah cara yang disarankan untuk memberikan argumen ke sebuah fungsi yang sendiri diberikan sebagai argumen ke fungsi lain.
+
+Pada contoh berikut, kita menggunakan perulangan untuk menggambar beberapa fungsi (lihat tutorial tentang pemrograman untuk perulangan).
+
+\begin{emt}
+>plot2d({{"f",1}},-10,10); ...
+>for a=2:10; plot2d({{"f",a}},>add); end:
+\end{emt}
+\gambar{image181.png}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+Kita dapat memperoleh hasil yang sama dengan cara berikut menggunakan bahasa matriks EMT. Setiap baris matriks f(x,a) adalah satu fungsi. Selain itu, kita dapat mengatur warna untuk setiap baris matriks. Klik ganda pada fungsi \texttt{getspectral()} untuk penjelasannya.
+
+\begin{emt}
+>x=-10:0.01:10; a=(1:10)'; plot2d(x,f(x,a),color=getspectral(a/10)):
+\end{emt}
+\gambar{image28.jpg}{Hasil plot: Menggambar Beberapa Kurva pada bidang koordinat yang sama}
+
+\subsection{Label Teks}
+Dekorasi sederhana dapat berupa
+
+\begin{itemize}
+\item judul dengan title=``...''
+\item label x dan y dengan xl=``...'', yl=``...''
+\item label teks lain dengan label(``...'',x,y)
+\end{itemize}
+Perintah label akan menggambar pada plot saat ini di koordinat plot (x,y). Perintah ini dapat menerima argumen posisi.
+
+\begin{emt}
+>plot2d("x^3-x",-1,2,title="y=x^3-x",yl="y",xl="x"):
+\end{emt}
+\gambar{image182.png}{Hasil plot: Label Teks}
+\begin{emt}
+>expr := "log(x)/x"; ...plot2d(expr,0.5,5,title="y="+expr,xl="x",yl="y"); ...label("(1,0)",1,0); label("Max",E,expr(E),pos="lc"):
+>expr := "log(x)/x"; ...
+plot2d(expr,0.5,5,title="y="+expr,xl="x",yl="y"); ...
+label("(1,0)",1,0); label("Max",E,expr(E),pos="lc"):
+\end{emt}
+\gambar{image88.png}{Hasil plot: Label Teks}
+Terdapat pula fungsi \texttt{labelbox()}, yang dapat menampilkan fungsi-fungsi beserta sebuah teks. Fungsi ini menerima vektor string dan warna, satu item untuk setiap fungsi.
+
+\begin{emt}
+>function f(x) &= x^2*exp(-x^2); ...
+>plot2d(&f(x),a=-3,b=3,c=-1,d=1); ...
+>plot2d(&diff(f(x),x),>add,color=blue,style="--"); ...
+>labelbox(["function","derivative"],styles=["-","--"], ...
+colors=[black,blue],w=0.4):
+\end{emt}
+\gambar{image180.png}{Hasil plot: Label Teks}
+Secara bawaan, kotak ditambatkan di kanan atas, tetapi \texttt{>left} menambatkannya di kiri atas. Anda dapat memindahkannya ke tempat mana pun yang Anda suka. Posisi tambatan adalah sudut kanan atas kotak, dan angkanya adalah pecahan dari ukuran jendela grafik. Lebarnya otomatis.
+
+Untuk plot titik, kotak label juga dapat digunakan. Tambahkan parameter \texttt{>points}, atau vektor flag, satu untuk setiap label.
+
+Pada contoh berikut, hanya ada satu fungsi. Jadi kita dapat menggunakan string sebagai ganti vektor string. Kita mengatur warna teks menjadi hitam untuk contoh ini.
+
+\begin{emt}
+>n=10; plot2d(0:n,bin(n,0:n),>addpoints); ...
+>labelbox("Binomials",styles="[]",>points,x=0.1,y=0.1, ...
+>tcolor=black,>left):
+\end{emt}
+\gambar{image314.png}{Hasil plot: Label Teks}
+Gaya plot ini juga tersedia di \texttt{statplot()}. Seperti pada \texttt{plot2d()}, warna dapat diatur untuk setiap baris plot. Terdapat lebih banyak plot khusus untuk keperluan statistik (lihat tutorial tentang statistika).
+
+\begin{emt}
+>statplot(1:10,random(2,10),color=[red,blue]):
+\end{emt}
+\gambar{image200.png}{Hasil plot: Label Teks}
+Fitur serupa adalah fungsi \texttt{textbox()}.
+
+Lebarnya secara bawaan adalah lebar maksimal dari baris-baris teks. Tetapi lebar ini juga dapat diatur oleh pengguna.
+
+\begin{emt}
+>function f(x) &= exp(-x)*sin(2*pi*x); ...
+>plot2d("f(x)",0,2pi); ...
+>textbox(latex("\text{Example of a damped oscillation}\ f(x)=e^{-x}sin(2\pi x)"),w=0.85):
+\end{emt}
+\gambar{image58.jpg}{Hasil plot: Label Teks}
+Label teks, judul, kotak label, dan teks lainnya dapat berisi string Unicode (lihat sintaks EMT untuk keterangan lebih lanjut tentang string Unicode).
+
+\begin{emt}
+>plot2d("x^3-x",title=u"x &rarr; x&sup3; - x"):
+\end{emt}
+\gambar{image198.png}{Hasil plot: Label Teks}
+Label pada sumbu x dan y dapat dibuat vertikal, demikian pula sumbunya.
+
+\begin{emt}
+>plot2d("sinc(x)",0,2pi,xl="x",yl=u"x &rarr; sinc(x)",>vertical):
+\end{emt}
+\gambar{image322.png}{Hasil plot: Label Teks}
+
+\subsection{LaTeX}
+Anda juga dapat menggambar rumus LaTeX jika sistem LaTeX telah terpasang. Saya menyarankan MiKTeX. Lokasi program ``latex'' dan ``dvipng'' harus berada di path sistem, atau Anda harus mengatur LaTeX pada menu opsi.
+
+Perhatikan bahwa pengurai (parsing) LaTeX lambat. Jika Anda ingin menggunakan LaTeX pada plot animasi, Anda sebaiknya memanggil \texttt{latex()} satu kali sebelum perulangan dan menggunakan hasilnya (gambar dalam matriks RGB).
+
+Pada plot berikut, kita menggunakan LaTeX untuk label x dan y, sebuah label, sebuah kotak label, dan judul plot.
+
+\begin{emt}
+>plot2d("exp(-x)*sin(x)/x",a=0,b=2pi,c=0,d=1,grid=6,color=blue, ...
+title=latex("\text{Function $\Phi$}"), ...
+xl=latex("\phi"),yl=latex("\Phi(\phi)")); ...
+>textbox( ...
+latex("\Phi(\phi) = e^{-\phi} \frac{\sin(\phi)}{\phi}"),x=0.8,y=0.5); ...
+>label(latex("\Phi",color=blue),1,0.4):
+\end{emt}
+\gambar{image164.png}{Hasil plot: LaTeX}
+Sering kali, kita menginginkan jarak yang tidak konformal dan label teks pada sumbu x. Kita dapat menggunakan \texttt{xaxis()} dan \texttt{yaxis()} seperti yang akan ditunjukkan nanti.
+
+Cara termudah adalah membuat plot kosong dengan bingkai menggunakan grid=4, lalu menambahkan grid dengan \texttt{ygrid()} dan \texttt{xgrid()}. Pada contoh berikut, kita menggunakan tiga string LaTeX untuk label pada sumbu x dengan \texttt{xtick()}.
+
+\begin{emt}
+>plot2d("sinc(x)",0,2pi,grid=4,<ticks); ...
+>ygrid(-2:0.5:2,grid=6); ...
+>xgrid([0:2]*pi,<ticks,grid=6); ...
+>xtick([0,pi,2pi],["0","\pi","2\pi"],>latex):
+\end{emt}
+\gambar{image78.png}{Hasil plot: LaTeX}
+Tentu saja, fungsi juga dapat digunakan.
+
+\begin{emt}
+>function map f(x) ...
+if x>0 then return x^4 else return x^2
+endif endfunction
+\end{emt}
+Parameter ``map'' membantu penggunaan fungsi untuk vektor. Untuk plot, hal ini tidak diperlukan. Tetapi untuk menunjukkan bahwa vektorisasi itu berguna, kita menambahkan beberapa titik kunci pada plot di x=-1, x=0, dan x=1.
+
+Pada plot berikut, kita juga memasukkan beberapa kode LaTeX. Kita menggunakannya untuk dua label dan sebuah kotak teks. Tentu saja, Anda hanya dapat menggunakan LaTeX jika LaTeX telah terpasang dengan benar.
+
+\begin{emt}
+>plot2d("f",-1,1,xl="x",yl="f(x)",grid=6); ...
+>plot2d([-1,0,1],f([-1,0,1]),>points,>add); ...
+>label(latex("x^3"),0.72,f(0.72)); ...
+>label(latex("x^2"),-0.52,f(-0.52),pos="ll"); ...
+>textbox( ...
+latex("f(x)=\begin{cases} x^3 & x>0 \\ x^2 & x \le 0\end{cases}"), ...
+x=0.7,y=0.2):
+\end{emt}
+\gambar{image313.jpg}{Hasil plot: LaTeX}
+
+\subsection{Interaksi Pengguna}
+Ketika menggambar fungsi atau ekspresi, parameter \texttt{>user} memungkinkan pengguna memperbesar dan menggeser plot dengan tombol kursor atau mouse. Pengguna dapat
+
+\begin{itemize}
+\item memperbesar/memperkecil dengan + atau -
+\item menggeser plot dengan tombol kursor
+\item memilih jendela plot dengan mouse
+\item mengatur ulang tampilan dengan spasi
+\item keluar dengan return
+\end{itemize}
+Tombol spasi akan mengembalikan plot ke jendela plot semula.
+
+Ketika menggambar data, flag \texttt{>user} hanya akan menunggu penekanan tombol.
+
+\begin{emt}
+>plot2d({{"x^3-a*x",a=1}},>user,title="Press any key!"):
+\end{emt}
+\gambar{image168.png}{Hasil plot: Interaksi Pengguna}
+\begin{emt}
+>plot2d("exp(x)*sin(x)",user=true, ...
+title="+/- or cursor keys (return to exit)"):
+\end{emt}
+\gambar{image80.png}{Hasil plot: Interaksi Pengguna}
+Berikut ini menunjukkan cara interaksi pengguna yang lebih lanjut (lihat tutorial tentang pemrograman untuk detailnya).
+
+Fungsi bawaan \texttt{mousedrag()} menunggu kejadian (event) mouse atau keyboard. Fungsi ini melaporkan mouse ditekan, mouse digerakkan, atau mouse dilepas, serta penekanan tombol. Fungsi \texttt{dragpoints()} memanfaatkannya, dan memungkinkan pengguna menyeret titik mana pun pada plot.
+
+Pertama-tama kita memerlukan fungsi plot. Sebagai contoh, kita menginterpolasi 5 titik dengan sebuah polinomial. Fungsi tersebut harus menggambar pada area plot yang tetap.
+
+\begin{emt}
+>function plotf(xp,yp,select) ...
+d=interp(xp,yp); plot2d("interpval(xp,d,x)";d,xp,r=2); plot2d(xp,yp,>points,>add);
+if select>0 then plot2d(xp[select],yp[select],color=red,>points,>add);
+endif;
+title("Drag one point, or press space or return!"); endfunction
+\end{emt}
+Perhatikan parameter titik koma pada plot2d (d dan xp), yang diteruskan ke evaluasi fungsi \texttt{interp()}. Tanpa ini, kita harus menulis fungsi \texttt{plotinterp()} terlebih dahulu, yang mengakses nilai-nilai tersebut secara global.
+
+Sekarang kita membangkitkan beberapa nilai acak, dan membiarkan pengguna menyeret titik-titiknya.
+
+\gambar{image141.png}{Hasil plot: Interaksi Pengguna}
+\begin{emt}
+>t=-1:0.5:1; dragpoints("plotf",t,random(size(t))-0.5):
+\end{emt}
+Ada juga fungsi yang menggambar fungsi lain bergantung pada vektor parameter, dan memungkinkan pengguna menyesuaikan parameter-parameter tersebut.
+
+Pertama kita memerlukan fungsi plot.
+
+\begin{emt}
+>function plotf([a,b]) := plot2d("exp(a*x)*cos(2pi*b*x)",0,2pi;a,b);
+\end{emt}
+Kemudian kita memerlukan nama-nama parameter, nilai awal, dan matriks rentang berukuran nx2, serta opsional sebuah baris judul. Terdapat slider interaktif, yang dapat mengatur nilai oleh pengguna. Fungsi \texttt{dragvalues()} menyediakan hal ini.
+
+\begin{emt}
+>dragvalues("plotf",["a","b"],[-1,2],[[-2,2];[1,10]], ...
+heading="Drag these values:",hcolor=black):
+\end{emt}
+\gambar{image217.png}{Hasil plot: Interaksi Pengguna}
+Nilai yang diseret dapat dibatasi menjadi bilangan bulat. Sebagai contoh, kita menulis fungsi plot yang menggambar polinomial Taylor berderajat n untuk fungsi kosinus.
+
+\begin{emt}
+>function plotf(n) ...
+plot2d("cos(x)",0,2pi,>square,grid=6); plot2d(&"taylor(cos(x),x,0,@n)",color=blue,>add);
+textbox("Taylor polynomial of degree "+n,0.1,0.02,style="t",>left); endfunction
+\end{emt}
+Sekarang kita membiarkan derajat n bervariasi dari 0 sampai 20 dalam 20 tahap. Hasil \texttt{dragvalues()} digunakan untuk menggambar sketsa dengan n tersebut, dan menyisipkan plot ke dalam notebook.
+
+\begin{emt}
+>nd=dragvalues("plotf","degree",2,[0,20],20,y=0.8, ...
+heading="Drag the value:"); ...
+>plotf(nd):
+\end{emt}
+\gambar{image57.png}{Hasil plot: Interaksi Pengguna}
+Berikut adalah demonstrasi sederhana dari fungsi tersebut. Pengguna dapat menggambar di atas jendela plot, meninggalkan jejak titik.
+
+\begin{emt}
+>function dragtest ...
+plot2d(none,r=1,title="Drag with the mouse, or press any key!"); start=0;
+repeat
+{flag,m,time}=mousedrag();
+if flag==0 then return; endif; if flag==2 then
+hold on; mark(m[1],m[2]); hold off; endif;
+end endfunction
+>dragtest // lihat hasilnya dan cobalah lakukan!
+\end{emt}
+
+\subsection{Gaya Plot 2D}
+Secara bawaan, EMT menghitung tanda sumbu (tick) secara otomatis dan menambahkan label pada setiap tick. Hal ini dapat diubah dengan parameter grid. Gaya bawaan sumbu dan label dapat dimodifikasi. Selain itu, label dan judul dapat ditambahkan secara manual. Untuk mengatur ulang ke gaya bawaan, gunakan \texttt{reset()}.
+
+\begin{emt}
+>aspect();
+>figure(3,4); ...
+figure(1); plot2d("x^3-x",grid=0); ... // no grid, frame or axis
+\end{emt}
+\begin{hasil}
+figure(2); plot2d("x^3-x",grid=1); ... // x-y-axis
+figure(3); plot2d("x^3-x",grid=2); ... // default ticks
+figure(4); plot2d("x^3-x",grid=3); ... // x-y- axis with labels inside
+figure(5); plot2d("x^3-x",grid=4); ... // no ticks, only labels
+figure(6); plot2d("x^3-x",grid=5); ... // default, but no margin
+figure(7); plot2d("x^3-x",grid=6); ... // axes only
+figure(8); plot2d("x^3-x",grid=7); ... // axes only, ticks at axis
+figure(9); plot2d("x^3-x",grid=8); ... // axes only, finer ticks at axis
+figure(10); plot2d("x^3-x",grid=9); ... // default, small ticks inside
+figure(11); plot2d("x^3-x",grid=10); ...// no ticks, axes only
+figure(0):
+\end{hasil}
+\gambar{image192.png}{Hasil plot: Gaya Plot 2D}
+Parameter \texttt{<frame} mematikan bingkai, dan framecolor=blue mengatur bingkai menjadi berwarna biru.
+
+Jika Anda menginginkan tick sendiri, Anda dapat menggunakan style=0, lalu menambahkan semuanya kemudian.
+
+\begin{emt}
+>aspect(1.5);
+>plot2d("x^3-x",grid=0); // plot
+>frame; xgrid([-1,0,1]); ygrid(0): // add frame and grid
+\end{emt}
+\gambar{image158.png}{Hasil plot: Gaya Plot 2D}
+Untuk judul plot dan label sumbu, lihat contoh berikut.
+
+\gambar{image317.png}{Hasil plot: Gaya Plot 2D}
+\begin{emt}
+>plot2d("exp(x)",-1,1);
+>textcolor(black); // set the text color to black
+>title(latex("y=e^x")); // title above the plot
+>xlabel(latex("x")); // "x" for x-axis
+>ylabel(latex("y"),>vertical); // vertical "y" for y-axis
+>label(latex("(0,1)"),0,1,color=blue): // label a point
+\end{emt}
+Sumbu dapat digambar secara terpisah dengan \texttt{xaxis()} dan \texttt{yaxis()}.
+
+\begin{emt}
+>plot2d("x^3-x",<grid,<frame);
+>xaxis(0,xx=-2:1,style="->"); yaxis(0,yy=-5:5,style="->"):
+\end{emt}
+\gambar{image211.jpg}{Hasil plot: Gaya Plot 2D}
+Teks pada plot dapat diatur dengan \texttt{label()}. Pada contoh berikut, ``lc'' berarti lower center (tengah bawah). Ini mengatur posisi label relatif terhadap koordinat plot.
+
+\begin{emt}
+>function f(x) &= x^3-x
+\end{emt}
+\[ x^3 - x \]
+\begin{emt}
+>plot2d(f,-1,1,>square);
+>x0=fmin(f,0,1); // compute point of minimum
+>label("Rel. Min.",x0,f(x0),pos="lc"): // add a label there
+\end{emt}
+\gambar{image85.png}{Hasil plot: Gaya Plot 2D}
+\begin{hasil}
+Terdapat juga kotak teks.
+\end{hasil}
+\begin{emt}
+>plot2d(&f(x),-1,1,-2,2); // function
+>plot2d(&diff(f(x),x),>add,style="--",color=red); // derivative
+>labelbox(["f","f'"],["-","--"],[black,red]): // label box
+\end{emt}
+\gambar{image213.png}{Hasil plot: Gaya Plot 2D}
+\begin{emt}
+>plot2d(["exp(x)","1+x"],color=[black,blue],style=["-","-.-"]):
+\end{emt}
+\gambar{image224.png}{Hasil plot: Gaya Plot 2D}
+\begin{emt}
+>gridstyle("->",color=gray,textcolor=gray,framecolor=gray); ...
+plot2d("x^3-x",grid=1);  ...
+settitle("y=x^3-x",color=black); ...
+label("x",2,0,pos="bc",color=gray); ...
+label("y",0,6,pos="cl",color=gray); ...
+reset():
+\end{emt}
+\gambar{image214.png}{Hasil plot: Gaya Plot 2D}
+Untuk kendali yang lebih lanjut, sumbu x dan sumbu y dapat dibuat secara manual.
+
+Perintah \texttt{fullwindow()} memperluas jendela plot karena kita tidak lagi memerlukan ruang untuk label di luar jendela plot. Gunakan \texttt{shrinkwindow()} atau \texttt{reset()} untuk mengembalikan ke bawaan.
+
+\begin{emt}
+>fullwindow; ...gridstyle(color=darkgray,textcolor=darkgray); ...plot2d(["2^x","1","2^(-x)"],a=-2,b=2,c=0,d=4,<grid,color=4:6,<frame); ...xaxis(0,-2:1,style="->"); xaxis(0,2,"x",<axis); ...yaxis(0,4,"y",style="->"); ...yaxis(-2,1:4,>left); ...yaxis(2,2^(-2:2),style=".",<left); ...labelbox(["2^x","1","2^-x"],colors=4:6,x=0.8,y=0.2); ...reset:
+>fullwindow; ...
+gridstyle(color=darkgray,textcolor=darkgray); ...
+plot2d(["2^x","1","2^(-x)"],a=-2,b=2,c=0,d=4,<grid,color=4:6,<frame); ...
+xaxis(0,-2:1,style="->"); xaxis(0,2,"x",<axis); ...
+yaxis(0,4,"y",style="->"); ...
+yaxis(-2,1:4,>left); ...
+yaxis(2,2^(-2:2),style=".",<left); ...
+labelbox(["2^x","1","2^-x"],colors=4:6,x=0.8,y=0.2); ...
+reset:
+\end{emt}
+\gambar{image215.png}{Hasil plot: Gaya Plot 2D}
+Berikut contoh lain, yang menggunakan string Unicode dan sumbu di luar area plot.
+
+\begin{emt}
+>aspect(1.5);
+>plot2d(["sin(x)","cos(x)"],0,2pi,color=[red,green],<grid,<frame); ...
+> xaxis(-1.1,(0:2)*pi,xt=["0",u"&pi;",u"2&pi;"],style="-",>ticks,>zero); ...
+xgrid((0:0.5:2)*pi,<ticks); ...
+yaxis(-0.1*pi,-1:0.2:1,style="-",>zero,>grid); ...
+labelbox(["sin","cos"],colors=[red,green],x=0.5,y=0.2,>left); ...
+xlabel(u"&phi;"); ylabel(u"f(&phi;)"):
+\end{emt}
+\gambar{image76.png}{Hasil plot: Gaya Plot 2D}
+
+\section{Menggambar Data 2D}
+Jika x dan y adalah vektor data, data ini akan digunakan sebagai koordinat x dan y dari sebuah kurva. Dalam hal ini, a, b, c, dan d, atau radius r dapat ditentukan, atau jendela plot akan menyesuaikan diri secara otomatis dengan data. Sebagai alternatif, \texttt{>square} dapat diatur untuk mempertahankan rasio aspek persegi.
+
+Menggambar sebuah ekspresi hanyalah singkatan dari plot data. Untuk plot data, Anda memerlukan satu atau lebih baris nilai-x, dan satu atau lebih baris nilai-y. Dari rentang dan nilai-x, fungsi plot2d akan menghitung data yang digambar, secara bawaan dengan evaluasi fungsi adaptif. Untuk plot titik gunakan ``\texttt{>points}'', untuk campuran garis dan titik gunakan ``\texttt{>addpoints}''.
+
+Tetapi Anda dapat memasukkan data secara langsung.
+
+\begin{itemize}
+\item Gunakan vektor baris untuk x dan y untuk satu fungsi.
+\item Matriks untuk x dan y digambar baris demi baris. Berikut contoh dengan satu baris untuk x dan y.
+\end{itemize}
+\begin{emt}
+>x=-10:0.1:10; y=exp(-x^2)*x; plot2d(x,y):
+\end{emt}
+\gambar{image321.png}{Hasil plot: Menggambar Data 2D}
+Data juga dapat digambar sebagai titik. Gunakan \texttt{points=true} untuk ini. Plot bekerja seperti poligon, tetapi hanya menggambar sudut-sudutnya.
+
+\begin{itemize}
+\item style=``...'': Select from ``[]'', ``<>'', ``o'', ``.'', ``..'', ``+'', ``*'', ``[]'', ``<>'', ``o'', ``..'', ``'', ``|''.
+\end{itemize}
+Untuk menggambar himpunan titik gunakan \texttt{>points}. Jika warna berupa vektor warna, setiap titik mendapat warna yang berbeda. Untuk matriks koordinat dan vektor kolom, warna berlaku untuk baris-baris matriks. Parameter \texttt{>addpoints} menambahkan titik pada segmen garis untuk plot data.
+
+\begin{emt}
+>xdata=[1,1.5,2.5,3,4]; ydata=[3,3.1,2.8,2.9,2.7]; // data
+>plot2d(xdata,ydata,a=0.5,b=4.5,c=2.5,d=3.5,style="."); // lines
+>plot2d(xdata,ydata,>points,>add,style="o"): // add points
+\end{emt}
+\gambar{image207.png}{Hasil plot: Menggambar Data 2D}
+\begin{emt}
+>p=polyfit(xdata,ydata,1); // get regression line
+>plot2d("polyval(p,x)",>add,color=red): // add plot of line
+\end{emt}
+\gambar{image74.png}{Hasil plot: Menggambar Data 2D}
+
+\section{Menggambar Daerah Yang Dibatasi Kurva}
+Plot data sebenarnya adalah poligon. Kita juga dapat menggambar kurva atau kurva berisi (terarsir).
+
+\begin{itemize}
+\item \texttt{filled=true} mengisi plot.
+\item style=``...'': Pilih dari ``'', ``/'', ``\textbackslash{}'', ``\textbackslash{}/''.
+\item fillcolor: Lihat di atas untuk warna yang tersedia.
+\end{itemize}
+Warna isian ditentukan oleh argumen ``fillcolor'', dan opsi \texttt{<outline} mencegah penggambaran batas untuk semua gaya kecuali gaya bawaan.
+
+\begin{emt}
+>t=linspace(0,2pi,1000); // parameter for curve
+>x=sin(t)*exp(t/pi); y=cos(t)*exp(t/pi); // x(t) and y(t)
+>figure(1,2); aspect(16/9)
+>figure(1); plot2d(x,y,r=10); // plot curve
+>figure(2); plot2d(x,y,r=10,>filled,style="/",fillcolor=red); // fill curve
+>figure(0):
+\end{emt}
+\gambar{image210.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+Pada contoh berikut kita menggambar sebuah elips terisi dan dua heksagon terisi menggunakan kurva tertutup dengan 6 titik dengan gaya isian yang berbeda.
+
+\begin{emt}
+>x=linspace(0,2pi,1000); plot2d(sin(x),cos(x)*0.5,r=1,>filled,style="/"):
+\end{emt}
+\gambar{image30.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+\begin{emt}
+>t=linspace(0,2pi,6); ...
+>plot2d(cos(t),sin(t),>filled,style="/",fillcolor=red,r=1.2):
+\end{emt}
+\gambar{image332.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+\begin{emt}
+>t=linspace(0,2pi,6); plot2d(cos(t),sin(t),>filled,style="#"):
+\end{emt}
+\gambar{image203.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+Contoh lain adalah septagon, yang kita buat dengan 7 titik pada lingkaran satuan.
+
+\begin{emt}
+>t=linspace(0,2pi,7); ...plot2d(cos(t),sin(t),r=1,>filled,style="/",fillcolor=red):
+>t=linspace(0,2pi,7); ...
+plot2d(cos(t),sin(t),r=1,>filled,style="/",fillcolor=red):
+\end{emt}
+\gambar{image68.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+Berikut adalah himpunan nilai maksimal dari empat kondisi linear yang kurang dari atau sama dengan 3. Ini adalah A[k].v<=3 untuk semua baris A. Untuk mendapatkan sudut yang bagus, kita menggunakan n yang relatif besar.
+
+\begin{emt}
+>A=[2,1;1,2;-1,0;0,-1];
+>function f(x,y) := max([x,y].A');
+>plot2d("f",r=4,level=[0;3],color=green,n=111):
+\end{emt}
+\gambar{image61.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+Inti dari bahasa matriks adalah memungkinkan pembuatan tabel fungsi dengan mudah.
+
+\begin{emt}
+>t=linspace(0,2pi,1000); x=cos(3*t); y=sin(4*t);
+\end{emt}
+Sekarang kita memiliki vektor nilai x dan y. \texttt{plot2d()} dapat menggambar nilai-nilai ini sebagai kurva yang menghubungkan titik-titik. Plot dapat diisi. Dalam hal ini hasilnya bagus karena aturan lilitan (winding rule), yang digunakan untuk
+
+\begin{emt}
+>plot2d(x,y,<grid,<frame,>filled):
+\end{emt}
+\gambar{image230.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+Vektor interval digambar terhadap nilai x sebagai daerah terisi di antara nilai bawah dan atas interval.
+
+Hal ini dapat berguna untuk menggambar galat perhitungan. Tetapi dapat pula digunakan untuk menggambar galat statistik.
+
+\begin{emt}
+>t=0:0.1:1; ...plot2d(t,interval(t-random(size(t)),t+random(size(t))),style="|"); ...plot2d(t,t,add=true):
+>t=0:0.1:1; ...
+plot2d(t,interval(t-random(size(t)),t+random(size(t))),style="|"); ...
+plot2d(t,t,add=true):
+\end{emt}
+\gambar{image137.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+Jika x adalah vektor terurut, dan y adalah vektor interval, maka plot2d akan menggambar rentang interval terisi pada bidang. Gaya isian sama dengan gaya poligon.
+
+\begin{emt}
+>t=-1:0.01:1; x=~t-0.01,t+0.01~; y=x^3-x;
+>plot2d(t,y):
+\end{emt}
+\gambar{image278.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+Dimungkinkan untuk mengisi daerah nilai untuk fungsi tertentu. Untuk ini, level harus berupa matriks 2xn. Baris pertama adalah batas bawah dan baris kedua berisi batas atas.
+
+\begin{emt}
+>expr := "2*x^2+x*y+3*y^4+y"; // define an expression f(x,y)
+>plot2d(expr,level=[0;1],style="-",color=blue): // 0 <= f(x,y) <= 1
+\end{emt}
+\gambar{image1.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+Kita juga dapat mengisi rentang nilai seperti
+
+\[ -1 \le (x^2+y^2)^2 - x^2 + y^2 \le 0. \]
+\begin{emt}
+>plot2d("(x^2+y^2)^2-x^2+y^2",r=1.2,level=[-1;0],style="/"):
+\end{emt}
+\gambar{image202.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+\begin{emt}
+>plot2d("cos(x)","sin(x)^3",xmin=0,xmax=2pi,>filled,style="/"):
+\end{emt}
+\gambar{image72.png}{Hasil plot: Menggambar Daerah Yang Dibatasi Kurva}
+
+\section{Grafik Fungsi Parametrik}
+Nilai-x tidak perlu terurut. (x,y) hanya mendeskripsikan sebuah kurva. Jika x terurut, kurva tersebut adalah grafik sebuah fungsi. Pada contoh berikut, kita menggambar spiral
+
+\[ \gamma(t) = t\cdot\bigl(\cos(2\pi t),\ \sin(2\pi t)\bigr) \]
+Kita harus menggunakan sangat banyak titik agar tampak mulus, atau menggunakan fungsi \texttt{adaptive()} untuk mengevaluasi ekspresi (lihat fungsi \texttt{adaptive()} untuk detail lebih lanjut).
+
+\gambar{image25.png}{Hasil plot: Grafik Fungsi Parametrik}
+\begin{emt}
+>t=linspace(0,1,1000); ...
+>plot2d(t*cos(2*pi*t),t*sin(2*pi*t),r=1):
+\end{emt}
+Sebagai alternatif, dua ekspresi dapat digunakan untuk kurva. Berikut menggambar kurva yang sama seperti di atas.
+
+\begin{emt}
+>plot2d("x*cos(2*pi*x)","x*sin(2*pi*x)",xmin=0,xmax=1,r=1):
+\end{emt}
+\gambar{image2.png}{Hasil plot: Grafik Fungsi Parametrik}
+\begin{emt}
+>t=linspace(0,1,1000); r=exp(-t); x=r*cos(2pi*t); y=r*sin(2pi*t);
+>plot2d(x,y,r=1):
+\end{emt}
+\gambar{image79.png}{Hasil plot: Grafik Fungsi Parametrik}
+Pada contoh berikut, kita menggambar kurva
+
+\[ \gamma(t) = \bigl(r(t)\cos(t),\ r(t)\sin(t)\bigr) \]
+dengan
+\[ r(t) = 1 + \frac{\sin(3t)}{2}. \]
+.
+
+\begin{emt}
+>t=linspace(0,2pi,1000); r=1+sin(3*t)/2; x=r*cos(t); y=r*sin(t); ...
+>plot2d(x,y,>filled,fillcolor=red,style="/",r=1.5):
+\end{emt}
+\gambar{image251.png}{Hasil plot: Grafik Fungsi Parametrik}
+
+\section{Menggambar Grafik Bilangan Kompleks}
+Larik bilangan kompleks juga dapat digambar. Titik-titik grid akan dihubungkan. Jika jumlah garis grid ditentukan (atau vektor 1x2 garis grid) pada argumen cgrid, hanya garis grid tersebut yang terlihat.
+
+Matriks bilangan kompleks akan otomatis digambar sebagai grid pada bidang kompleks.
+
+Pada contoh berikut, kita menggambar citra lingkaran satuan di bawah fungsi eksponensial. Parameter cgrid menyembunyikan sebagian kurva grid.
+
+\begin{emt}
+>aspect(); r=linspace(0,1,50); a=linspace(0,2pi,80)'; z=r*exp(I*a);...
+>plot2d(z,a=-1.25,b=1.25,c=-1.25,d=1.25,cgrid=10):
+\end{emt}
+\gambar{image73.png}{Hasil plot: Menggambar Grafik Bilangan Kompleks}
+\begin{emt}
+>aspect(1.25); r=linspace(0,1,50); a=linspace(0,2pi,200)'; z=r*exp(I*a);
+>plot2d(exp(z),cgrid=[40,10]):
+\end{emt}
+\gambar{image252.jpg}{Hasil plot: Menggambar Grafik Bilangan Kompleks}
+\begin{emt}
+>r=linspace(0,1,10); a=linspace(0,2pi,40)'; z=r*exp(I*a);
+>plot2d(exp(z),>points,>add):
+\end{emt}
+\gambar{image66.jpg}{Hasil plot: Menggambar Grafik Bilangan Kompleks}
+Vektor bilangan kompleks otomatis digambar sebagai kurva pada bidang kompleks dengan bagian real dan bagian imajiner.
+
+Pada contoh, kita menggambar lingkaran satuan dengan
+
+\[ \gamma(t) = e^{it} \]
+\begin{emt}
+>t=linspace(0,2pi,1000); ...
+>plot2d(exp(I*t)+exp(4*I*t),r=2):
+\end{emt}
+\gambar{image279.png}{Hasil plot: Menggambar Grafik Bilangan Kompleks}
+
+\section{Plot Statistika}
+Ada banyak fungsi yang khusus untuk plot statistika. Salah satu plot yang sering digunakan adalah plot kolom.
+
+Jumlah kumulatif dari nilai-nilai berdistribusi normal 0-1 menghasilkan jalan acak (random walk).
+
+\begin{emt}
+>plot2d(cumsum(randnormal(1,1000))):
+\end{emt}
+\gambar{image156.png}{Hasil plot: Plot Statistika}
+Menggunakan dua baris menunjukkan jalan acak dalam dua dimensi.
+
+\begin{emt}
+>X=cumsum(randnormal(2,1000)); plot2d(X[1],X[2]):
+\end{emt}
+\gambar{image295.jpg}{Hasil plot: Plot Statistika}
+\begin{emt}
+>columnsplot(cumsum(random(10)),style="/",color=blue):
+\end{emt}
+\gambar{image324.png}{Hasil plot: Plot Statistika}
+Plot juga dapat menampilkan string sebagai label.
+
+\begin{emt}
+>months=["Jan","Feb","Mar","Apr","May","Jun", ...
+"Jul","Aug","Sep","Oct","Nov","Dec"];
+>values=[10,12,12,18,22,28,30,26,22,18,12,8];
+>columnsplot(values,lab=months,color=red,style="-");
+>title("Temperature"):
+\end{emt}
+\gambar{image276.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>k=0:10;
+>plot2d(k,bin(10,k),>bar):
+\end{emt}
+\gambar{image269.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>plot2d(k,bin(10,k)); plot2d(k,bin(10,k),>points,>add):
+\end{emt}
+\gambar{image277.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>plot2d(normal(1000),normal(1000),>points,grid=6,style=".."):
+\end{emt}
+\gambar{image89.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>plot2d(normal(1,1000),>distribution,style="O"):
+\end{emt}
+\gambar{image275.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>plot2d("qnormal",0,5;2.5,0.5,>filled):
+\end{emt}
+\gambar{image29.png}{Hasil plot: Plot Statistika}
+Untuk menggambar distribusi statistik hasil percobaan, Anda dapat menggunakan distribution=n dengan plot2d.
+
+\begin{emt}
+>w=randexponential(1,1000); // exponential distribution
+>plot2d(w,>distribution): // or distribution=n with n intervals
+\end{emt}
+\gambar{image225.png}{Hasil plot: Plot Statistika}
+Atau Anda dapat menghitung distribusi dari data dan menggambar hasilnya dengan \texttt{>bar} pada plot3d, atau dengan plot kolom.
+
+\begin{emt}
+>w=normal(1000); // 0-1-normal distribution
+>{x,y}=histo(w,10,v=[-6,-4,-2,-1,0,1,2,4,6]); // interval bounds v
+>plot2d(x,y,>bar):
+\end{emt}
+\gambar{image82.png}{Hasil plot: Plot Statistika}
+Fungsi \texttt{statplot()} mengatur gaya dengan string sederhana.
+
+\begin{emt}
+>statplot(1:10,cumsum(random(10)),"b"):
+\end{emt}
+\gambar{image221.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>n=10; i=0:n; ...
+>plot2d(i,bin(n,i)/2^n,a=0,b=10,c=0,d=0.3); ...
+>plot2d(i,bin(n,i)/2^n,points=true,style="ow",add=true,color=blue):
+\end{emt}
+\gambar{image77.png}{Hasil plot: Plot Statistika}
+Selain itu, data dapat digambar sebagai batang. Dalam hal ini, x harus terurut dan satu elemen lebih panjang daripada y. Batang akan membentang dari x[i] ke x[i+1] dengan nilai y[i]. Jika x berukuran sama dengan y, x akan diperpanjang satu elemen dengan jarak terakhir.
+
+Gaya isian dapat digunakan seperti di atas.
+
+\begin{emt}
+>n=10; k=bin(n,0:n); ...
+>plot2d(-0.5:n+0.5,k,bar=true,fillcolor=lightgray):
+\end{emt}
+\gambar{image220.png}{Hasil plot: Plot Statistika}
+Data untuk plot batang (bar=1) dan histogram (histogram=1) dapat diberikan secara eksplisit pada xv dan yv, atau dapat dihitung dari distribusi empiris pada xv dengan \texttt{>distribution} (atau distribution=n).
+
+Histogram nilai xv akan dihitung otomatis dengan \texttt{>histogram}. Jika \texttt{>even} ditentukan, nilai xv akan dihitung dalam interval bilangan bulat.
+
+\begin{emt}
+>plot2d(normal(10000),distribution=50):
+\end{emt}
+\gambar{image227.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>k=0:10; m=bin(10,k); x=(0:11)-0.5; plot2d(x,m,>bar):
+\end{emt}
+\gambar{image218.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>columnsplot(m,k):
+\end{emt}
+\gambar{image348.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>plot2d(random(600)*6,histogram=6):
+\end{emt}
+\gambar{image223.png}{Hasil plot: Plot Statistika}
+Untuk distribusi, terdapat parameter distribution=n, yang menghitung nilai secara otomatis dan mencetak distribusi relatif dengan n subinterval.
+
+\begin{emt}
+>plot2d(normal(1,1000),distribution=10,style="\/"):
+\end{emt}
+\gambar{image64.png}{Hasil plot: Plot Statistika}
+Dengan parameter \texttt{even=true}, interval bilangan bulat akan digunakan.
+
+\begin{emt}
+>plot2d(intrandom(1,1000,10),distribution=10,even=true):
+\end{emt}
+\gambar{image261.png}{Hasil plot: Plot Statistika}
+Perhatikan bahwa ada banyak plot statistika yang mungkin berguna. Lihat tutorial tentang statistika.
+
+\begin{emt}
+>columnsplot(getmultiplicities(1:6,intrandom(1,6000,6))):
+\end{emt}
+\gambar{image6.png}{Hasil plot: Plot Statistika}
+\begin{emt}
+>plot2d(normal(1,1000),>distribution); ...
+plot2d("qnormal(x)",color=red,thickness=2,>add):
+\end{emt}
+\gambar{image235.png}{Hasil plot: Plot Statistika}
+Ada juga banyak plot khusus untuk statistika. Boxplot menunjukkan kuartil distribusi dan banyak pencilan (outlier). Menurut definisi, pencilan pada boxplot adalah data yang melebihi 1,5 kali rentang 50\% tengah dari plot.
+
+\begin{emt}
+>M=normal(5,1000); boxplot(quartiles(M)):
+\end{emt}
+\gambar{image339.png}{Hasil plot: Plot Statistika}
+
+\section{Fungsi Implisit}
+Plot implisit menunjukkan garis level yang menyelesaikan f(x,y)=level, dengan ``level'' dapat berupa satu nilai atau vektor nilai. Jika level=``auto'', akan ada nc garis level, yang tersebar merata di antara nilai minimum dan maksimum fungsi. Warna yang lebih gelap atau lebih terang dapat ditambahkan dengan
+
+hue untuk menunjukkan nilai fungsi. Untuk fungsi implisit, xv harus berupa fungsi atau ekspresi dari parameter x dan y, atau sebagai alternatif, xv dapat berupa matriks nilai.
+
+Euler dapat menandai garis level
+
+\[ f(x,y) = c \]
+dari fungsi apa pun.
+
+Untuk menggambar himpunan f(x,y)=c untuk satu atau lebih konstanta c, Anda dapat menggunakan \texttt{plot2d()} dengan plot implisitnya pada bidang. Parameter untuk c adalah level=c, dengan c dapat berupa vektor garis level. Selain itu, skema warna dapat digambar di latar belakang untuk menunjukkan nilai fungsi pada setiap titik dalam plot. Parameter ``n'' menentukan kehalusan plot.
+
+\begin{emt}
+>aspect(1.5);
+>plot2d("x^2+y^2-x*y-x",r=1.5,level=0,contourcolor=red):
+\end{emt}
+\gambar{image144.png}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>expr := "2*x^2+x*y+3*y^4+y"; // define an expression f(x,y)
+>plot2d(expr,level=0): // Solutions of f(x,y)=0
+\end{emt}
+\gambar{image264.png}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d(expr,level=0:0.5:20,>hue,contourcolor=white,n=200): // nice
+\end{emt}
+\gambar{image226.jpg}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d(expr,level=0:0.5:20,>hue,>spectral,n=200,grid=4): // nicer
+\end{emt}
+\gambar{image311.jpg}{Hasil plot: Fungsi Implisit}
+Ini juga berlaku untuk plot data. Tetapi Anda harus menentukan rentang untuk label sumbu.
+
+\begin{emt}
+>x=-2:0.05:1; y=x'; z=expr(x,y);
+>plot2d(z,level=0,a=-1,b=2,c=-2,d=1,>hue):
+\end{emt}
+\gambar{image229.jpg}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d("x^3-y^2",>contour,>hue,>spectral):
+\end{emt}
+\gambar{image75.jpg}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d("x^3-y^2",level=0,contourwidth=3,>add,contourcolor=red):
+\end{emt}
+\gambar{image330.jpg}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>z=z+normal(size(z))*0.2;
+>plot2d(z,level=0.5,a=-1,b=2,c=-2,d=1):
+\end{emt}
+\gambar{image5.png}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d(expr,level=[0:0.2:5;0.05:0.2:5.05],color=lightgray):
+\end{emt}
+\gambar{image294.jpg}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d("x^2+y^3+x*y",level=1,r=4,n=100):
+\end{emt}
+\gambar{image208.png}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d("x^2+2*y^2-x*y",level=0:0.1:10,n=100,contourcolor=white,>hue):
+\end{emt}
+\gambar{image14.jpg}{Hasil plot: Fungsi Implisit}
+Dimungkinkan pula untuk mengisi himpunan
+
+\[ a \le f(x,y) \le b \]
+dengan rentang level.
+
+Dimungkinkan untuk mengisi daerah nilai untuk fungsi tertentu. Untuk ini, level harus berupa matriks 2xn. Baris pertama adalah batas bawah dan baris kedua berisi batas atas.
+
+\begin{emt}
+>plot2d(expr,level=[0;1],style="-",color=blue): // 0 <= f(x,y) <= 1
+\end{emt}
+\gambar{image204.png}{Hasil plot: Fungsi Implisit}
+Plot implisit juga dapat menunjukkan rentang level. Maka level harus berupa matriks 2xn interval level, dengan baris pertama berisi awal dan baris kedua akhir setiap interval. Sebagai alternatif, vektor baris sederhana dapat digunakan untuk level, dan parameter dl memperluas nilai level menjadi interval.
+
+\begin{emt}
+>plot2d("x^4+y^4",r=1.5,level=[0;1],color=blue,style="/"):
+\end{emt}
+\gambar{image143.png}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d("x^2+y^3+x*y",level=[0,2,4;1,3,5],style="/",r=2,n=100):
+\end{emt}
+\gambar{image201.png}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d("x^2+y^3+x*y",level=-10:20,r=2,style="-",dl=0.1,n=100):
+\end{emt}
+\gambar{image65.jpg}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>plot2d("sin(x)*cos(y)",r=pi,>hue,>levels,n=100):
+\end{emt}
+\gambar{image69.jpg}{Hasil plot: Fungsi Implisit}
+Dimungkinkan pula menandai suatu daerah
+
+\[ a \le f(x,y) \le b. \]
+Hal ini dilakukan dengan menambahkan level dengan dua baris.
+
+\begin{emt}
+>plot2d("(x^2+y^2-1)^3-x^2*y^3",r=1.3, ...
+style="#",color=red,<outline, ...
+level=[-2;0],n=100):
+\end{emt}
+\gambar{image232.png}{Hasil plot: Fungsi Implisit}
+Dimungkinkan untuk menentukan level tertentu. Misalnya, kita dapat menggambar solusi dari persamaan seperti
+
+\[ x^3 - xy + x^2y^2 = 6 \]
+\begin{emt}
+>plot2d("x^3-x*y+x^2*y^2",r=6,level=1,n=100):
+\end{emt}
+\gambar{image3.png}{Hasil plot: Fungsi Implisit}
+\begin{emt}
+>function starplot1 (v, style="/", color=green, lab=none) ...
+if !holding() then clg; endif; w=window(); window(0,0,1024,1024); h=holding(1);
+r=max(abs(v))*1.2;
+setplot(-r,r,-r,r);
+n=cols(v); t=linspace(0,2pi,n); v=v|v[1]; c=v*cos(t); s=v*sin(t); cl=barcolor(color); st=barstyle(style); loop 1 to n
+polygon([0,c[#],c[#+1]],[0,s[#],s[#+1]],1);
+if lab!=none then rlab=v[#]+r*0.1;
+{col,row}=toscreen(cos(t[#])*rlab,sin(t[#])*rlab);
+ctext(""+lab[#],col,row-textheight()/2); endif;
+end;
+barcolor(cl); barstyle(st); holding(h);
+window(w); endfunction
+\end{emt}
+Di sini tidak ada grid atau tick sumbu. Selain itu, kita menggunakan seluruh jendela untuk plot.
+
+Kita memanggil reset sebelum menguji plot ini untuk mengembalikan pengaturan bawaan grafik. Hal ini tidak perlu, jika Anda yakin plot Anda berfungsi.
+
+\begin{emt}
+>reset; starplot1(normal(1,10)+5,color=red,lab=1:10):
+\end{emt}
+\gambar{image247.png}{Hasil plot: Fungsi Implisit}
+Kadang-kadang, Anda mungkin ingin menggambar sesuatu yang tidak bisa dilakukan plot2d, tetapi hampir bisa.
+
+Pada fungsi berikut, kita membuat plot impuls logaritmik. plot2d dapat membuat plot logaritmik, tetapi tidak untuk batang impuls.
+
+\begin{emt}
+>function logimpulseplot1 (x,y) ...
+{x0,y0}=makeimpulse(x,log(y)/log(10)); plot2d(x0,y0,>bar,grid=0); h=holding(1);
+frame(); xgrid(ticks(x)); p=plot();
+for i=-10 to 10;
+if i<=p[4] and i>=p[3] then ygrid(i,yt="10^"+i);
+endif; end; holding(h);
+endfunction
+\end{emt}
+Mari kita uji dengan nilai-nilai berdistribusi eksponensial.
+
+\begin{emt}
+>aspect(1.5); x=1:10; y=-log(random(size(x)))*200; ...
+>logimpulseplot1(x,y):
+\end{emt}
+\gambar{image67.png}{Hasil plot: Fungsi Implisit}
+Mari kita animasikan kurva 2D menggunakan plot langsung. Perintah plot(x,y) hanya menggambar kurva ke dalam jendela plot. setplot(a,b,c,d) mengatur jendela ini.
+
+Fungsi wait(0) memaksa plot muncul pada jendela grafik. Jika tidak, penggambaran ulang terjadi pada selang waktu yang jarang.
+
+\begin{emt}
+>function animliss (n,m) ...
+t=linspace(0,2pi,500); f=0;
+c=framecolor(0); l=linewidth(2); setplot(-1,1,-1,1); repeat
+clg; plot(sin(n*t),cos(m*t+f));
+wait(0);
+if testkey() then break; endif; f=f+0.02;
+end; framecolor(c); linewidth(l); endfunction
+\end{emt}
+Tekan tombol apa saja untuk menghentikan animasi ini.
+
+\begin{emt}
+>animliss(2,3); // lihat hasilnya, jika sudah puas, tekan ENTER
+\end{emt}
+
+\section{Plot Logaritmik}
+EMT menggunakan parameter ``logplot'' untuk skala logaritmik. Plot logaritmik dapat digambar dengan skala logaritmik pada y menggunakan logplot=1, atau skala logaritmik pada x dan y menggunakan logplot=2, atau pada x dengan logplot=3.
+
+\begin{itemize}
+\item logplot=1: y-logarithmic
+\item logplot=2: x-y-logarithmic
+\item logplot=3: x-logarithmic
+\end{itemize}
+\begin{emt}
+>plot2d("exp(x^3-x)*x^2",1,5,logplot=1):
+\end{emt}
+\gambar{image283.png}{Hasil plot: Plot Logaritmik}
+\begin{emt}
+>plot2d("exp(x+sin(x))",0,100,logplot=1):
+\end{emt}
+\gambar{image216.png}{Hasil plot: Plot Logaritmik}
+\begin{emt}
+>plot2d("exp(x+sin(x))",10,100,logplot=2):
+\end{emt}
+\gambar{image347.png}{Hasil plot: Plot Logaritmik}
+\begin{emt}
+>plot2d("gamma(x)",1,10,logplot=1):
+\end{emt}
+\gambar{image71.png}{Hasil plot: Plot Logaritmik}
+\begin{emt}
+>plot2d("log(x*(2+sin(x/100)))",10,1000,logplot=3):
+\end{emt}
+\gambar{image83.png}{Hasil plot: Plot Logaritmik}
+Ini juga berfungsi pada plot data.
+
+\begin{emt}
+>x=10^(1:20); y=x^2-x;
+>plot2d(x,y,logplot=2):
+\end{emt}
+\gambar{image60.png}{Hasil plot: Plot Logaritmik}
+\begin{emt}
+// Soal 1 (Kalkulus - Purcell):
+// Gambarkan daerah tertutup yang dibatasi oleh parabola $y = 4 - x^2$ dan garis $y = x
+// tandai titik potongnya, serta hitung luas daerah tersebut menggunakan integral tentu.
+// 1. Mencari absis titik potong secara simbolik dengan Maxima ($4 - x^2 = x + 2$)
+>&solve(4-x^2 = x+2, x)
+\end{emt}
+\begin{hasil}
+[x = 1, x = - 2]
+\end{hasil}
+\begin{emt}
+>x1 := -2; x2 := 1;
+>x = linspace(x1, x2, 200);
+>x_poly = x | flipx(x);
+\end{emt}
+\begin{hasil}
+Variable poly not found! Error in:
+x_poly = x | flipx(x); ...
+^
+\end{hasil}
+\begin{emt}
+>y_poly = (4 - x^2) | flipx(x + 2);
+\end{emt}
+\begin{hasil}
+Variable y not found!
+Error in:
+y_poly = (4 - x^2) | flipx(x + 2); ...
+^
+\end{hasil}
+\begin{emt}
+>aspect(1.2);
+>plot2d(x_poly, y_poly, a=-3, b=2, c=-1, d=5, >filled, style="/", fillcolor=lightblue, ...
+  title="Daerah Antara y = 4 - x^2 dan y = x + 2", xl="x", yl="y");
+\end{emt}
+\begin{hasil}
+Variable poly not found! Error in:
+plot2d(x_poly, y_poly, a=-3, b=2, c=-1, d=5, >filled, style="/ ...
+^
+\end{hasil}
+\begin{emt}
+>plot2d(["4-x^2", "x+2"], >add, color=[red, blue], thickness=2);
+>plot2d([x1, x2], [x1+2, x2+2], >points, >add, color=black);
+>label("(-2, 0)", -2, 0, pos="cr", offset=10);
+>label("(1, 3)", 1, 3, pos="cl", offset=10);
+>labelbox(["y = 4 - x^2", "y = x + 2"], colors=[red, blue], x=0.25, y=0.2, >left):
+\end{emt}
+\gambar{image45.png}{Hasil plot: Plot Logaritmik}
+\begin{emt}
+>luas := integrate("(4 - x^2) - (x + 2)", x1, x2)
+\end{emt}
+\begin{hasil}
+4.5
+\end{hasil}
+\begin{emt}
+// Soal 2 (Trigonometri):
+// Gambarlah grafik fungsi $f(x) = \sin(10x) + \sin(12x)$ pada interval $[0, 2\pi]$,
+// lalu tambahkan kurva selubung (envelope) $y = 2\cos(x)$ dan $y = -2\cos(x)$ dengan ga
+>aspect(2);
+>plot2d("sin(10*x) + sin(12*x)", 0, 2*pi, -2.5, 2.5, n=1000, color=blue, ...
+title="Grafik Pelayangan y = sin(10x) + sin(12x)", xl="x", yl="y");
+>plot2d(["2*cos(x)", "-2*cos(x)"], >add, color=[red, red], style=["--", "--"]);
+>labelbox(["sin(10x)+sin(12x)", "Selubung +/- 2cos(x)"], styles=["-", "--"], ...
+colors=[blue, red], x=0.95, y=0.15):
+// Soal 3 (Aljabar - Sistem Persamaan Non-Linear):
+// Tentukan himpunan penyelesaian real dari sistem persamaan $x^2 + y^2 = 13$ dan $x^2 -
+// kemudian gambarkan kedua kurva implisit tersebut beserta keempat titik potongnya.
+// 1. Penyelesaian aljabar dengan Maxima
+>&solve([x^2 + y^2 = 13, x^2 - y^2 = 5], [x, y])
+\end{emt}
+\begin{hasil}
+[[x = 3, y = 2], [x = 3, y = - 2], [x = - 3, y = 2],
+[x = - 3, y = - 2]]
+\end{hasil}
+\gambar{image117.jpg}{Hasil plot: Plot Logaritmik}
+\begin{emt}
+>aspect(1);
+>plot2d("x^2 + y^2 - 13", a=-5, b=5, c=-5, d=5, level=0, color=blue, thickness=2,
+title="Perpotongan Lingkaran dan Hiperbola", xl="x", yl="y");
+>plot2d("x^2 - y^2 - 5", level=0, >add, color=red, thickness=2);
+>xp = [3, 3, -3, -3]; yp = [2, -2, 2, -2];
+>plot2d(xp, yp, >points, style="o#", >add, color=black);
+>label("(3,2)", 3, 2, pos="cl", offset=10);
+>label("(3,-2)", 3, -2, pos="cl", offset=10);
+>label("(-3,2)", -3, 2, pos="cr", offset=10);
+>label("(-3,-2)", -3, -2, pos="cr", offset=10):
+\end{emt}
+\gambar{image187.png}{Hasil plot: Plot Logaritmik}
+\begin{hasil}
+118196.13
+\end{hasil}
+\begin{emt}
+// Contoh Soal 1 (Aljabar - Fungsi Kuadrat):
+// Gambarkan grafik fungsi kuadrat $f(x) = x^2 - 4x + 3$ pada interval $-1 \le x \le 5$,
+// serta tentukan dan tandai titik puncaknya pada grafik.
+>function f(x) := x^2 - 4*x + 3
+>plot2d("f(x)", -1, 5, color=blue, thickness=2, title="Grafik Fungsi Kuadrat f(x)
+>plot2d(2, -1, >points, style="o", color=red, >add);
+>label("(2, -1) Titik Puncak", 2.1, -1.2, color=red):
+\end{emt}
+\gambar{image297.png}{Hasil plot: Plot Logaritmik}
+\begin{emt}
+// Contoh Soal 2 (Kalkulus - Garis Singgung Kurva):
+// Diberikan fungsi kubik $g(x) = x^3 - 3x + 1$. Gambarkan grafik $g(x)$ beserta
+// garis singgungnya di titik $x_0 = 2$ pada interval $-2.5 \le x \le 3$.
+>function g(x) := x^3 - 3*x + 1
+>// Turunan pertama g'(x) = 3x^2 - 3, sehingga di x0 = 2 diperoleh m = 3(2)^2 - 3 = 9 dan
+>function gs(x) := 9*(x - 2) + 3
+>plot2d("g(x)", -2.5, 3, ylim=[-5, 12], color=black, thickness=2, title="Kurva g(x) = x^3
+\end{emt}
+\begin{hasil}
+Argument ylim not in parameter list of function plot2d. Parameters:
+xv, yv, btest, a, b, c, d, xmin, xmax, r, n, logplot, grid, .. frame, framecolor, square, color, thickness, style, auto, ..
+add, user, delta, points, addpoints, pointstyle, bar, histogram, .. distribution, even, steps, own, adaptive, hue, level, contour, ..
+nc, filled, fillcolor, outline, title, xl, yl, maps, contourcolor, .. contourwidth, ticks, margin, clipping, cx, cy, insimg, spectral, .. cgrid, vertical, smaller, dl, niveau, levels
+Error in:
+... a g(x) = x^3 - 3x + 1 dan Garis Singgung di x=2"); ...
+^
+\end{hasil}
+\gambar{image206.png}{Hasil plot: Plot Logaritmik}
+\begin{emt}
+>plot2d("gs(x)", -2.5, 3, color=red, style="--", >add);
+>plot2d(2, 3, >points, style="o", color=red, >add);
+>label("Titik Singgung (2, 3)", 1.1, 3.5, color=red):
+// Contoh Soal 3 (Trigonometri - Perbandingan Periode dan Amplitudo):
+// Gambarkan grafik fungsi $y_1 = \sin(x)$ dan $y_2 = 2\sin(2x)$ pada interval
+// $0 \le x \le 2\pi$ dalam satu bidang koordinat untuk membandingkan amplitudo dan peri
+\end{emt}
+
+\section{Rujukan Lengkap Fungsi \texttt{plot2d()}}
+\begin{hasil}
+function plot2d (xv, yv, btest, a, b, c, d, xmin, xmax, r, n, .. logplot, grid, frame, framecolor, square, color, thickness, style, .. auto, add, user, delta, points, addpoints, pointstyle, bar, histogram, .. distribution, even, steps, own, adaptive, hue, level, contour, .. nc, filled, fillcolor, outline, title, xl, yl, maps, contourcolor, .. contourwidth, ticks, margin, clipping, cx, cy, insimg, spectral, .. cgrid, vertical, smaller, dl, niveau, levels)
+\end{hasil}
+Fungsi serbaguna untuk plot pada bidang (plot 2D). Fungsi ini dapat menggambar fungsi satu variabel, plot data, kurva pada bidang, plot batang, grid bilangan kompleks, dan plot implisit fungsi dua variabel.
+
+Parameter x,y : persamaan, fungsi, atau vektor data a,b,c,d : Area plot (bawaan a=-2,b=2) r : jika r diatur, maka a=cx-r, b=cx+r, c=cy-r, d=cy+r r dapat berupa vektor [rx,ry] atau vektor [rx1,rx2,ry1,ry2]. xmin,xmax : rentang parameter untuk kurva auto : Menentukan rentang y secara otomatis (bawaan) square : jika true, usahakan rentang x-y tetap persegi n : jumlah interval (bawaan adaptif) grid : 0 = tanpa grid dan label, 1 = hanya sumbu, 2 = grid normal (lihat di bawah untuk jumlah garis grid) 3 = sumbu di dalam 4 = tanpa grid 5 = grid penuh termasuk margin 6 = tick pada bingkai 7 = hanya sumbu 8 = hanya sumbu, sub-tick frame : 0 = tanpa bingkai framecolor: warna bingkai dan grid margin : bilangan antara 0 dan 0.4 untuk margin di sekeliling plot color : Warna kurva. Jika ini berupa vektor warna, akan digunakan untuk setiap baris matriks plot. Pada plot titik, ini harus berupa vektor kolom. Jika vektor baris atau matriks penuh warna digunakan untuk plot titik, warna tersebut akan digunakan untuk setiap titik data. thickness : ketebalan garis untuk kurva
+
+Nilai ini dapat lebih kecil dari 1 untuk garis yang sangat tipis. style : Gaya plot untuk garis, penanda, dan isian.
+
+Untuk titik gunakan ``[]'', ``<>'', ``.'', ``..'', ``...'', ``*'', ``+'', ``|'', ``-'', ``o'' ``[]\#'', ``<>\#'', ``o\#'' (bentuk terisi) ``[]w'', ``<\texttt{>w}'', ``ow'' (tidak transparan)
+
+Untuk garis gunakan ``-'', ``--'', ``-.'', ``.'', ``.-.'', ``-.-'', ``->''
+
+Untuk poligon terisi atau plot batang gunakan ``\#'', ``\#O'', ``O'', ``/'', ``\textbackslash{}'', ``\textbackslash{}/'', ``+'', ``|'', ``-'', ``t'' points : menggambar titik tunggal alih-alih segmen garis addpoints : jika true, menggambar segmen garis dan titik add : menambahkan plot ke plot yang ada user : mengaktifkan interaksi pengguna untuk fungsi delta : ukuran langkah untuk interaksi pengguna bar : plot batang (x adalah batas interval, y nilai interval) histogram : menggambar frekuensi x pada n subinterval distribution=n : menggambar distribusi x dengan n subinterval even : gunakan nilai bilangan bulat untuk histogram otomatis. steps : menggambar fungsi sebagai fungsi tangga (steps=1,2) adaptive : gunakan plot adaptif (n adalah jumlah langkah minimal) level : menggambar garis level fungsi implisit dua variabel outline : menggambar batas rentang level. Jika nilai level adalah matriks 2xn, rentang level akan digambar dengan warna menggunakan gaya isian yang diberikan. Jika outline bernilai true, ini akan digambar dengan warna kontur. Dengan fitur ini, daerah f(x,y) di antara batas-batas tertentu dapat ditandai. hue : menambahkan warna hue pada plot level untuk menunjukkan nilai fungsi contour : Gunakan plot level dengan level otomatis nc : jumlah garis level otomatis title : judul plot (bawaan ``'') xl, yl : label untuk sumbu x dan y smaller : jika >0, akan ada lebih banyak ruang di kiri untuk label. vertical :
+
+Menghidupkan atau mematikan label vertikal. Ini mengubah variabel global verticallabels secara lokal untuk satu plot. Nilai 1 hanya mengatur teks vertikal, nilai 2 menggunakan label numerik vertikal pada sumbu y. filled : mengisi plot sebuah kurva fillcolor : warna isian untuk batang dan kurva terisi outline : batas untuk poligon terisi logplot : mengatur plot logaritmik 1 = logplot pada y, 2 = logplot pada xy, 3 = logplot pada x own :
+
+String yang menunjuk ke rutin plot sendiri. Dengan \texttt{>user}, Anda mendapatkan interaksi pengguna yang sama seperti pada plot2d. Rentang akan diatur sebelum setiap pemanggilan fungsi Anda. maps : memetakan ekspresi (0 lebih cepat), fungsi selalu dipetakan. contourcolor : warna garis kontur contourwidth : lebar garis kontur clipping : mengaktifkan/menonaktifkan clipping (bawaan true) title :
+
+Ini dapat digunakan untuk mendeskripsikan plot. Judul akan muncul di atas plot. Selain itu, label untuk sumbu x dan y dapat ditambahkan dengan xl=``string'' atau yl=``string''. Label lain dapat ditambahkan dengan fungsi \texttt{label()} atau \texttt{labelbox()}. Judul dapat berupa string unicode atau gambar rumus LaTeX. cgrid :
+
+Menentukan jumlah garis grid untuk plot grid kompleks. Sebaiknya merupakan pembagi dari ukuran matriks dikurangi 1 (jumlah subinterval). cgrid dapat berupa vektor [cx,cy].
+
+Ikhtisar
+
+Fungsi ini dapat menggambar ekspresi, call collection, atau fungsi satu variabel, kurva parametrik, data x terhadap data y,
+
+Fungsi Implisit plot batang, grid bilangan kompleks, poligon.
+
+Jika fungsi atau ekspresi untuk xv diberikan, \texttt{plot2d()} akan menghitung nilai pada rentang yang diberikan menggunakan fungsi atau ekspresi tersebut. Ekspresi harus berupa ekspresi dalam variabel x. Rentang harus didefinisikan pada parameter a dan b kecuali rentang bawaan yang digunakan. Rentang y akan dihitung secara otomatis, kecuali c dan d ditentukan, atau radius r, yang menghasilkan rentang r,r untuk x dan y.
+
+Untuk plot fungsi, plot2d secara bawaan akan menggunakan evaluasi fungsi adaptif. Untuk mempercepat plot fungsi yang rumit, matikan dengan \texttt{<adaptive}, dan opsional kurangi jumlah interval n. Selain itu, \texttt{plot2d()} secara bawaan akan menggunakan pemetaan, yaitu menghitung elemen plot satu per satu. Jika ekspresi atau fungsi Anda dapat menangani vektor x, Anda dapat mematikannya dengan \texttt{<maps} untuk evaluasi yang lebih cepat.
+
+Perhatikan bahwa plot adaptif selalu dihitung elemen demi elemen. Jika fungsi atau ekspresi untuk xv maupun yv ditentukan, \texttt{plot2d()} akan menghitung kurva dengan nilai xv sebagai koordinat x dan nilai yv sebagai koordinat y. Dalam hal ini, rentang harus didefinisikan untuk parameter menggunakan xmin, xmax. Ekspresi yang terkandung dalam string harus selalu berupa ekspresi dalam variabel parameter x.
+
+\end{document}
