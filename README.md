@@ -1,2 +1,2 @@
-# kira2-apa-yak
+# TUGAS-AKHIR-APLIKASI-KOMPUTER
 tentang kamu
