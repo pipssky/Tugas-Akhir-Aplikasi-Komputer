@@ -16,14 +16,14 @@ Repositori ini dibuat untuk memenuhi Tugas Akhir mata kuliah **Aplikasi Komputer
 
 | No | Pertemuan / Topik | Nama Folder / File | Keterangan Singkat |
 | :-: | :--- | :--- | :--- |
-| 1 | Tugas 1 - [Pengenalan Software-software Matematika] | `[Folder/Tugas-1]` | [Menelusuri dan mencatat informasi software matematika (nama, pembuat, tautan/alamat, lisensi, jenis kegunaan, sejarah singkat, komentar, serta analisis 5W1H)] |
-| 2 | Tugas 2 - [Pengenalan Software Euler Math Toolbox] | `[Folder/Tugas-2]` | [Mempelajari software wajib dan latihan awal menggunakan Euler Math Toolbox (EMT)] |
-| 3 | Tugas 3 - [Pengenalan Software EMT untuk Aljabar] | `[Folder/Tugas-3]` | [Berlatih komputasi dan manipulasi aljabar menggunakan EMT] |
-| 4 | Tugas 4 - [Penggunaan Software EMT untuk Plot 2D] | `[Folder/Tugas-4]` | [Membuat dan mengeksplorasi grafik dua dimensi dengan EMT] |
-| 5 | Tugas 5 - [Penggunaan Software EMT untuk Plot 3D] | `[Folder/Tugas-5]` | [Membuat dan mengeksplorasi grafik tiga dimensi dengan EMT] |
-| 6 | Tugas 6 - [Menggunakan EMT untuk Kalkulus] | `[Folder/Tugas-6]` | [Menyelesaikan komputasi kalkulus menggunakan EMT] |
-| 7 | Tugas 7 - [Visualisasi dan Perhitungan Geometri dengan EMT] | `[Folder/Tugas-7]` | [Melakukan visualisasi dan perhitungan/komputasi geometri menggunakan EMT] |
-| 8 | Tugas 8 - [Menggunakan EMT untuk Geometri & KB Pekan 13-14: Menggunakan EMT untuk Statistika] | `[Folder/Tugas-8]` | [Lanjutan/kelengkapan topik geometri serta visualisasi dan komputasi statistika menggunakan EMT] |
+| 1 | Tugas 1 - [Pengenalan Software-software Matematika] | `[Tugas-1]` | [Menelusuri dan mencatat informasi software matematika (nama, pembuat, tautan/alamat, lisensi, jenis kegunaan, sejarah singkat, komentar, serta analisis 5W1H)] |
+| 2 | Tugas 2 - [Pengenalan Software Euler Math Toolbox] | `[Tugas-2]` | [Mempelajari software wajib dan latihan awal menggunakan Euler Math Toolbox (EMT)] |
+| 3 | Tugas 3 - [Pengenalan Software EMT untuk Aljabar] | `[Tugas-3]` | [Berlatih komputasi dan manipulasi aljabar menggunakan EMT] |
+| 4 | Tugas 4 - [Penggunaan Software EMT untuk Plot 2D] | `[Tugas-4]` | [Membuat dan mengeksplorasi grafik dua dimensi dengan EMT] |
+| 5 | Tugas 5 - [Penggunaan Software EMT untuk Plot 3D] | `[Tugas-5]` | [Membuat dan mengeksplorasi grafik tiga dimensi dengan EMT] |
+| 6 | Tugas 6 - [Menggunakan EMT untuk Kalkulus] | `[Tugas-6]` | [Menyelesaikan komputasi kalkulus menggunakan EMT] |
+| 7 | Tugas 7 - [Visualisasi dan Perhitungan Geometri dengan EMT] | `[Tugas-7]` | [Melakukan visualisasi dan perhitungan/komputasi geometri menggunakan EMT] |
+| 8 | Tugas 8 - [Menggunakan EMT untuk Geometri & KB Pekan 13-14: Menggunakan EMT untuk Statistika] | `[Tugas-8]` | [Lanjutan/kelengkapan topik geometri serta visualisasi dan komputasi statistika menggunakan EMT] |
 
 ---
 
