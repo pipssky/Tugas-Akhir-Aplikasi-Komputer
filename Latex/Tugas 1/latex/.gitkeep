@@ -1,0 +1,145 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+
+% Paket pendukung tabel, tautan, gambar, dan sitasi
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{pdflscape} % Untuk tabel lebar pada halaman mendatar (landscape)
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\usepackage{graphicx}
+
+% Pengaturan nama gambar dan tabel dalam Bahasa Indonesia
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+
+\title{Tugas 1 Aplikasi Komputer: Perbandingan Software Matematika}
+\author{Syilvina Tyas Najauna Nafisah \\ NIM: 25030630061 \\ Prodi Matematika, FMIPA UNY}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Pendahuluan}
+Dokumen ini berisi pemetaan dan deskripsi singkat berbagai perangkat lunak (\emph{software}) matematika berdasarkan kategori lisensi, bidang kemampuan komputasi, serta tingkat pengalaman pengguna. Penyusunan dokumen ini diproses menggunakan \LaTeX\ yang dapat dijalankan melalui layanan daring seperti Overleaf (\url{https://www.overleaf.com}) maupun Papeeria (\url{https://papeeria.com}).
+
+\section{Tabel Perbandingan Software Matematika}
+Tabel \ref{tab:perbandingan_software} menyajikan perbandingan berbagai \emph{software} matematika mulai dari kategori komersial, \emph{shareware}, gratis, hingga \emph{open source}. Karena jumlah kolom cukup banyak, tabel disajikan dalam orientasi mendatar (\emph{landscape}) agar mudah dibaca.
+
+% Memulai halaman landscape agar tabel 9 kolom muat dengan rapi
+\begin{landscape}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.35}
+\caption{Perbandingan Kategori Lisensi, Kemampuan, dan Pengalaman Pengguna Software Matematika}
+\label{tab:perbandingan_software}
+\begin{tabular}{|l|p{4.3cm}|c|c|c|c|c|c|c|}
+\hline
+\textbf{Kategori Lisensi} & \textbf{Nama Software dan Situs Resmi} & \textbf{CAS / Simbolik} & \textbf{Analisis Numerik} & \textbf{Statistika} & \textbf{Geometri} & \textbf{Optimisasi} & \textbf{Pend. Mat.} & \textbf{Pengalaman} \\
+\hline
+\multirow{3}{*}{Komersial} 
+ & MATLAB (\url{https://www.mathworks.com/products/matlab.html}) & $\checkmark$ & $\checkmark\checkmark\checkmark$ & $\checkmark\checkmark$ & $\checkmark$ & $\checkmark\checkmark\checkmark$ & $\checkmark\checkmark$ & Mengetahui \\
+\cline{2-9}
+ & Wolfram Mathematica (\url{https://www.wolfram.com/mathematica/}) & $\checkmark\checkmark\checkmark$ & $\checkmark\checkmark$ & $\checkmark\checkmark$ & $\checkmark$ & $\checkmark\checkmark$ & $\checkmark\checkmark$ & Baru Tahu \\
+\cline{2-9}
+ & IBM SPSS Statistics (\url{https://www.ibm.com/products/spss-statistics}) & -- & $\checkmark$ & $\checkmark\checkmark\checkmark$ & -- & $\checkmark$ & $\checkmark$ & Baru Tahu \\
+\hline
+Shareware 
+ & Graphmatica (\url{https://www.graphmatica.com/}) & -- & $\checkmark\checkmark$ & -- & $\checkmark\checkmark$ & -- & $\checkmark\checkmark$ & Baru Tahu \\
+\hline
+\multirow{2}{*}{Gratis} 
+ & GeoGebra (\url{https://www.geogebra.org/}) & $\checkmark\checkmark$ & $\checkmark$ & $\checkmark\checkmark$ & $\checkmark\checkmark\checkmark$ & $\checkmark$ & $\checkmark\checkmark\checkmark$ & Menguasai \\
+\cline{2-9}
+ & Desmos Graphing Calculator (\url{https://www.desmos.com/calculator}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark\checkmark$ & -- & $\checkmark\checkmark\checkmark$ & Mengetahui \\
+\hline
+\multirow{3}{*}{Open source} 
+ & GNU Octave (\url{https://octave.org/}) & $\checkmark$ & $\checkmark\checkmark\checkmark$ & $\checkmark$ & -- & $\checkmark\checkmark$ & $\checkmark$ & Baru Tahu \\
+\cline{2-9}
+ & R (\url{https://www.r-project.org/}) & -- & $\checkmark\checkmark$ & $\checkmark\checkmark\checkmark$ & -- & $\checkmark\checkmark$ & $\checkmark$ & Menguasai \\
+\cline{2-9}
+ & Python (\url{https://www.python.org/}) & $\checkmark\checkmark$ & $\checkmark\checkmark\checkmark$ & $\checkmark\checkmark$ & $\checkmark$ & $\checkmark\checkmark$ & $\checkmark\checkmark$ & Menguasai \\
+\hline
+\multicolumn{9}{|l|}{\textbf{Catatan:} $\checkmark$ = sesuai, $\checkmark\checkmark$ = lebih sesuai, $\checkmark\checkmark\checkmark$ = sangat sesuai} \\
+\hline
+\end{tabular}
+\end{table}
+\end{landscape}
+
+\section{Keterangan Singkat Masing-Masing Software}
+Berikut adalah penjelasan fungsi utama dan jenis lisensi dari sepuluh perangkat lunak matematika yang dikaji:
+
+\begin{enumerate}
+    \item \textbf{MATLAB (Komersial)} \\
+    MATLAB adalah lingkungan komputasi numerik dan bahasa pemrograman yang dikembangkan oleh MathWorks \citep{mathworks}. Kegunaannya meliputi pengolahan matriks, visualisasi grafik dan data, pengembangan algoritma, pemodelan, serta simulasi. Kemampuan dapat diperluas dengan \emph{toolbox}, misalnya untuk optimisasi, statistik, dan pengolahan sinyal. MATLAB merupakan \emph{software} komersial, meskipun pilihan lisensi akademik atau akses institusi dapat tersedia.
+
+    \item \textbf{Wolfram Mathematica (Komersial)} \\
+    Mathematica adalah \emph{software} komputasi teknis yang menggunakan Wolfram Language \citep{wolfram}. \emph{Software} ini kuat untuk aljabar simbolik, penyederhanaan ekspresi, penyelesaian persamaan, kalkulus, visualisasi, dan komputasi numerik. Mathematica tersedia dengan lisensi berbayar, termasuk pilihan lisensi pendidikan atau mahasiswa sesuai ketentuan penyedia.
+
+    \item \textbf{IBM SPSS Statistics (Komersial)} \\
+    SPSS Statistics adalah \emph{software} analisis data yang banyak digunakan untuk statistika terapan \citep{ibm}. Fitur utamanya mencakup statistik deskriptif, uji hipotesis, korelasi, regresi, analisis faktor, dan analisis data kategorik. Pengguna dapat menjalankan analisis melalui menu maupun sintaks. Produk ini berlisensi komersial dan menyediakan opsi uji coba atau paket berlangganan.
+
+    \item \textbf{Graphmatica (Shareware)} \\
+    Graphmatica adalah aplikasi untuk menggambar grafik persamaan matematika \citep{graphmatica}. Fiturnya mencakup grafik fungsi, relasi, pertidaksamaan, persamaan polar dan parametrik, pencocokan kurva, serta penentuan titik potong dan solusi persamaan secara numerik. Graphmatica berstatus \emph{shareware}, yaitu perangkat lunak yang dapat dicoba tetapi penggunaan penuh dapat memerlukan pembayaran atau lisensi.
+
+    \item \textbf{GeoGebra (Gratis untuk penggunaan nonkomersial)} \\
+    GeoGebra merupakan \emph{software} matematika dinamis yang menggabungkan geometri, aljabar, grafik, \emph{spreadsheet}, statistika, dan kalkulus \citep{geogebra}. \emph{Software} ini bermanfaat untuk memvisualisasikan konsep abstrak, mengeksplorasi perubahan parameter, dan membuat bahan ajar interaktif. Banyak fitur tersedia gratis untuk siswa dan guru dalam penggunaan nonkomersial.
+
+    \item \textbf{Desmos Graphing Calculator (Gratis berbasis web)} \\
+    Desmos adalah kalkulator grafik berbasis web yang memungkinkan pengguna menggambar fungsi, memplot titik, membandingkan beberapa grafik, dan mengamati titik potong \citep{desmos}. Tampilannya relatif mudah dipelajari sehingga cocok untuk pembelajaran fungsi, persamaan, dan transformasi grafik. Fitur grafik dasarnya dapat digunakan secara gratis melalui situs Desmos.
+
+    \item \textbf{GNU Octave (Open source)} \\
+    GNU Octave adalah bahasa pemrograman tingkat tinggi yang terutama digunakan untuk komputasi numerik \citep{octave}. Fungsinya meliputi aljabar linear, penyelesaian persamaan linear dan nonlinear, integrasi numerik, manipulasi polinomial, serta penyelesaian persamaan diferensial. Sintaksnya sebagian besar kompatibel dengan MATLAB sehingga dapat menjadi alternatif gratis untuk banyak pekerjaan komputasi numerik. Octave merupakan perangkat lunak bebas dengan lisensi GNU General Public License (GPL).
+
+    \item \textbf{R (Open source)} \\
+    R adalah lingkungan dan bahasa pemrograman untuk komputasi statistika serta pembuatan grafik \citep{rproject}. R mendukung pengelolaan data, statistik deskriptif, uji hipotesis, pemodelan regresi, analisis data, dan visualisasi. Kemampuannya dapat ditambah melalui paket yang tersedia di repositori CRAN. R merupakan perangkat lunak bebas dan \emph{open source}, sehingga cocok untuk pembelajaran statistika dan analisis data.
+
+    \item \textbf{Python (Open source)} \\
+    Python adalah bahasa pemrograman serbaguna yang dapat digunakan untuk komputasi matematika dengan bantuan pustaka seperti NumPy, SciPy, SymPy, pandas, dan Matplotlib \citep{python}. Pustaka tersebut mendukung perhitungan numerik, aljabar simbolik, pengolahan data, statistika, optimisasi, serta visualisasi. Python bersifat \emph{open source} dan dapat digunakan untuk latihan pemrograman maupun proyek analisis data.
+
+    \item \textbf{SageMath (Open source)} \\
+    SageMath adalah sistem perangkat lunak matematika yang mengintegrasikan berbagai pustaka \emph{open source} untuk aljabar, teori bilangan, kalkulus, aljabar linear, statistika, dan matematika terapan \citep{sagemath}. SageMath dapat digunakan melalui antarmuka \emph{notebook} untuk melakukan eksplorasi dan komputasi matematika. Karena menggabungkan banyak alat matematika, SageMath dapat menjadi alternatif bebas untuk sejumlah kebutuhan komputasi simbolik.
+\end{enumerate}
+
+\section{Sumber Referensi}
+\begin{thebibliography}{10}
+
+\bibitem[Desmos(n.d.)]{desmos}
+Desmos. (n.d.). \emph{Desmos graphing calculator}. \url{https://www.desmos.com/calculator}
+
+\bibitem[GeoGebra(n.d.)]{geogebra}
+GeoGebra. (n.d.). \emph{GeoGebra}. \url{https://www.geogebra.org/}
+
+\bibitem[Graphmatica(n.d.)]{graphmatica}
+Graphmatica. (n.d.). \emph{Graphmatica}. \url{https://www.graphmatica.com/}
+
+\bibitem[GNU Octave(n.d.)]{octave}
+GNU Octave. (n.d.). \emph{GNU Octave}. \url{https://octave.org/}
+
+\bibitem[IBM(n.d.)]{ibm}
+IBM. (n.d.). \emph{SPSS statistics}. \url{https://www.ibm.com/products/spss-statistics}
+
+\bibitem[MathWorks(n.d.)]{mathworks}
+MathWorks. (n.d.). \emph{MATLAB}. \url{https://www.mathworks.com/products/matlab.html}
+
+\bibitem[Python Software Foundation(n.d.)]{python}
+Python Software Foundation. (n.d.). \emph{Python}. \url{https://www.python.org/}
+
+\bibitem[SageMath(n.d.)]{sagemath}
+SageMath. (n.d.). \emph{SageMath}. \url{https://www.sagemath.org/}
+
+\bibitem[The R Foundation(n.d.)]{rproject}
+The R Foundation for Statistical Computing. (n.d.). \emph{The R project for statistical computing}. \url{https://www.r-project.org/}
+
+\bibitem[Wolfram(n.d.)]{wolfram}
+Wolfram. (n.d.). \emph{Mathematica}. \url{https://www.wolfram.com/mathematica/}
+
+\end{thebibliography}
+
+\end{document}
